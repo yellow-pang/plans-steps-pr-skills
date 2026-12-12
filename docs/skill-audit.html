@@ -115,14 +115,14 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px}nav a{font-size:clamp(
  <p class="prompt">“저장이 실패하면 실패로 뜨게 고치고 확인해 줘.”</p><p>원인을 찾아 필요한 곳까지 고치고, 바꾼 동작이 맞는지 확인해요.</p>
  <div class="flow"><span class="slot"><small>문제 재현</small><b>잘못된 완료</b></span><span class="arrow" aria-hidden="true">→</span><span class="slot"><small>순서 수정</small><b>저장 뒤 결정</b></span><span class="arrow" aria-hidden="true">→</span><span class="slot"><small>결과 확인</small><b>성공과 실패</b></span></div>
  <div class="strip"><b>답변 예시</b><span>저장에 성공한 뒤에만 완료로 바꾸게 고쳤어요. 성공과 실패 화면을 각각 확인했어요.</span><b>멈출 곳</b><span>실제로 고친 부분과 해 본 검사, 남은 위험을 알려요. 요청하지 않은 문서나 커밋은 만들지 않아요.</span></div>
- <div class="tip"><b>기억할 점</b>버튼 이름 하나를 바꿀 때는 바로 고치고 표시를 확인해요.</div>
+ <div class="tip"><b>기억할 점</b>작은 수정은 바로 확인해요. 같은 규칙에 분기가 계속 늘면 관련 구조와 임시 코드를 함께 정리해요.</div>
  <details><summary>세부 규칙과 점검 의견<span class="skillname">implementation-workflow</span></summary><p>이미 사용자가 고친 부분을 보존해요. 파일 수를 줄이려고 원인을 남기지 않아요. 실제 외부 응답과 약속을 보고 테스트를 판단해요. 실패를 숨기거나 정상 동작을 지키는 검사를 지우지 않아요.</p><p>파일·설정·입력·환경과 위험이 같고 증거가 있으면 이전 결과를 다시 써요. 바뀐 부분과 필수 검사는 확인해요. 이미 정한 내용은 다시 묻지 않고 새로운 결정이 필요한 부분만 질문해요. 긴 작업의 판단이 달라지면 인계 메모도 갱신해요.</p><p><strong>점검 의견</strong>　외부 확인이 막혀도 그 정보 없이 할 수 있는 작업은 계속한다는 원칙을 앞에 둬요.</p><div class="links"><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/skills/implementation-workflow/SKILL.md" target="_blank" rel="noopener">수정 전 원문 ↗</a><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/skills/implementation-workflow/references/verification.md" target="_blank" rel="noopener">verification ↗</a></div></details>
 </article><article class="panel" data-key="steps-documentation">
  <div class="cardHead"><h2>무엇이 어떻게 달라졌을까?</h2><span class="tag">완료 기록 쓰기　5 / 7</span></div>
  <p class="prompt">“처음 보는 동료에게 이번 수정 결과를 짧게 설명해 줘.”</p><p>끝난 일을 설명하는 기록(Steps)이에요. 문제와 바뀐 동작을 이어서 설명해요.</p>
  <div class="flow"><span class="slot"><small>바꾸기 전</small><b>실패도 완료</b></span><span class="arrow" aria-hidden="true">→</span><span class="slot"><small>바꾼 뒤</small><b>실패로 표시</b></span><span class="arrow" aria-hidden="true">→</span><span class="slot"><small>확인 범위</small><b>화면 두 경우</b></span></div>
  <div class="strip"><b>답변 예시</b><span>저장 전에 완료로 표시하던 순서를 바꿨어요. 성공과 실패 화면은 확인했고 여러 사람이 동시에 저장하는 상황은 아직 확인하지 못했어요.</span><b>멈출 곳</b><span>실제로 한 일과 확인한 범위까지만 적어요. 기록을 쓰기 위해 새 검사를 전부 돌리지 않아요.</span></div>
- <div class="tip"><b>기억할 점</b>다음 사람이 이어서 할 일은 인계 메모에 남겨요.</div>
+ <div class="tip"><b>기억할 점</b>짧은 설명은 채팅으로 충분해요. 새 상세 문서는 지정 형식과 관례가 없으면 <a href="../skills/steps-documentation/assets/steps-template.html">HTML 예시</a>처럼 쓰고 실제 화면에서 확인해요.</div>
  <details><summary>세부 규칙과 점검 의견<span class="skillname">steps-documentation</span></summary><p>대화나 계획보다 실제 코드, 이미 저장한 변경, 저장 전 변경과 새 파일을 요청 범위 안에서 비교해요. 목적·결과·확인 상태를 먼저 쓰고 이유가 확인된 경우만 설명해요. 복잡한 흐름은 전후 예시나 그림으로 보여 줘요.</p><p>언어를 정하지 않으면 한국어로 써요. 내용만 원하면 채팅에, 파일은 지정 위치나 프로젝트 관례가 없을 때 docs/steps/에 남겨요. 중간 기록을 써도 전체 작업이 끝나거나 취소될 때까지 인계 메모는 열어 둬요.</p><p><strong>점검 의견</strong>　작은 변경은 전후 차이와 확인 범위면 충분해요. 여러 곳이 연결될 때만 긴 예시를 열어요.</p><div class="links"><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/skills/steps-documentation/SKILL.md" target="_blank" rel="noopener">수정 전 원문 ↗</a><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/skills/steps-documentation/references/writing-guide.md" target="_blank" rel="noopener">writing-guide ↗</a></div></details>
 </article><article class="panel" data-key="commit-workflow">
  <div class="cardHead"><h2>어떤 변경을 묶어 둘까?</h2><span class="tag">커밋과 푸시　6 / 7</span></div>
@@ -136,7 +136,7 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px}nav a{font-size:clamp(
  <p class="prompt">“main에 반영할 PR 제목과 설명만 써 줘.”</p><p>PR은 내 변경을 기준이 되는 작업 버전(브랜치)에 합쳐 달라는 요청이에요. 이미 커밋한 차이 전체를 설명해요.</p>
  <div class="flow"><span class="slot"><small>커밋됨</small><b>버튼 이름 변경</b></span><span class="arrow" aria-hidden="true">→</span><span class="slot"><small>아직 미포함</small><b>빈 검색어 차단</b></span><span class="arrow" aria-hidden="true">→</span><span class="slot"><small>PR 설명</small><b>이름 변경만</b></span></div>
  <div class="strip"><b>답변 예시</b><span>‘찾기’ 버튼을 ‘검색’으로 바꿨어요. 브라우저에서 ‘검색’으로 표시되는 것을 확인했어요.</span><b>멈출 곳</b><span>초안 요청에는 글만 줘요. 만들거나 고쳐 달라는 요청이 있을 때만 원격의 PR을 변경해요.</span></div>
- <div class="tip"><b>기억할 점</b>미리 고른 변경도 커밋하기 전에는 PR 본문에서 빼요.</div>
+ <div class="tip"><b>기억할 점</b>본문에는 이미 커밋한 변경의 배경과 전후 차이를 담아요. 검증은 파일 목록보다 확인한 동작과 남은 위험을 짧게 설명해요.</div>
  <details><summary>세부 규칙과 점검 의견<span class="skillname">pr-workflow</span></summary><p>기준 브랜치와 내 브랜치의 차이에서 목적, 동작 변화, 영향과 실제 검사 결과를 찾아요. 비교 기준이 불명확하면 한계를 밝혀요. 제목과 본문을 나누고 지정 언어와 프로젝트 규칙이 없으면 한국어로 써요. 제목과 본문은 GitHub와 Gitea에 복사할 수 있게 Markdown(글의 모양을 기호로 표시하는 형식)으로 써요. 파일은 요청 시 지정 위치, 관례, docs/pr/ 순이에요.</p><p>만들기 전 같은 PR을 찾아요. 필요한 경우에만 대상과 권한이 확실한 커밋을 일반 푸시해요. 자동 커밋·병합·검토자 지정은 하지 않아요. 수정은 요청한 항목만 바꾸고 주소, 번호, 양쪽 브랜치와 상태를 확인해요. 응답이 없으면 먼저 조회해요.</p><p><strong>점검 의견</strong>　제목의 오타만 고칠 때는 현재 제목과 바뀐 결과만 확인하고 설명 전체를 다시 쓰지 않아요.</p><div class="links"><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/skills/pr-workflow/SKILL.md" target="_blank" rel="noopener">수정 전 원문 ↗</a><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/skills/pr-workflow/references/provider-operations.md" target="_blank" rel="noopener">provider-operations ↗</a></div></details>
 </article></div></div>
 </section>
@@ -148,7 +148,7 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px}nav a{font-size:clamp(
 <div class="flow"><div class="slot"><small>원인만 알려 줘</small><b>잘못된 순서 설명</b></div><span class="arrow">＋</span><div class="slot"><small>고쳐 줘</small><b>순서 수정과 확인</b></div><span class="arrow">＋</span><div class="slot"><small>기록도 남겨 줘</small><b>전후 차이 설명</b></div></div>
 <p>“왜 그런지 보고 고쳐 줘”에서 원인을 찾는 일은 수정의 일부입니다. 조사 결과를 먼저 제출하고 승인을 기다리면 요청이 끝나지 않습니다. 완료 기록은 마지막 부탁이 있을 때만 더합니다.</p>
 <div class="split"><div class="box good"><h3>계속 지킬 구분</h3><p>분석은 지금의 사실, 계획은 앞으로 할 일, 검토는 빠진 점을 다룹니다. 구현은 실제로 고치고, 완료 기록은 확인된 결과를 설명합니다.</p></div><div class="box"><h3>특히 유용한 구분</h3><p>커밋 메시지는 지금 고른 부분을, PR 본문은 이미 커밋한 차이를 설명합니다. 같은 파일도 두 글의 범위가 다릅니다.</p></div></div>
-<div class="tip"><b>과거 기록</b>따로 만든 실험 환경에서 Codex가에서 역할별 한 번씩, 일곱 요청 모두 기대한 스킬을 먼저 읽었습니다. 옛 버전도 함께 둔 한 사례에서는 예전 절차를 먼저 읽었습니다. 현재 사용 환경의 성공률은 알 수 없습니다.</div>
+<div class="tip"><b>과거 기록</b>따로 만든 실험 환경에서 Codex가 역할별 한 번씩, 일곱 요청 모두 기대한 스킬을 먼저 읽었습니다. 옛 버전도 함께 둔 한 사례에서는 예전 절차를 먼저 읽었습니다. 현재 사용 환경의 성공률은 알 수 없습니다.</div>
 <div class="links"><a href="https://github.com/yellow-pang/plans-steps-pr-skills/blob/6ca02b02e42e4cdae68f0fa59e002ab28f1fb932/tests/behavior/runs/2026-09-27-gpt-6-sol-medium-evidence/auto-selection.md#L3-L15" target="_blank" rel="noopener">자연어 선택 기록 3–15행 ↗</a><a href="#test">이번 답변 비교 →</a></div>
 </article>
 <article data-key="trim" class="panel">
@@ -220,7 +220,7 @@ C. &quot;문서에서 &#x27;찾기&#x27;를 &#x27;검색&#x27;으로 바꿨어. 
 </div>
 </section>
 <section id="next">
-<div class="title"><div><h1>다음 버전은 어디부터 바꿀까?</h1><p>작업 순서와 검증 기준은 저장소에 반영했습니다. 설치본은 그대로 두었습니다. 아래는 다음 비교 실험 제안입니다.</p></div></div>
+<div class="title"><div><h1>다음 버전은 어디부터 바꿀까?</h1><p>작업 순서와 검증 기준은 저장소에 반영했습니다. 아래 설치 현황과 실험은 당시 기준입니다. 현재 설치 방법은 <a href="installation.md">설치 안내</a>를 참고하세요. 아래는 다음 비교 실험 제안입니다.</p></div></div>
 <div class="ribbon"><h2>먼저 요청이 어디서 끝나는지 정합니다</h2><p>일곱 역할을 따로 쓸 수 있게 두고, 첫 문장에 맡을 일과 멈출 곳을 씁니다. 반복되는 설명은 덜어내고, 판단이 어려울 때만 예시를 엽니다.</p></div>
 <div class="panel">
 <h3>첫 실험은 이렇게 바꿔 봅니다</h3>
