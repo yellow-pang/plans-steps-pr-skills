@@ -135,7 +135,8 @@ my-project/
 
 [행동 평가 16개 사례](tests/behavior/cases.md)는 스킬이 자연어 요청에 맞게 선택되는지, 선택한 뒤 요청한 결과까지 수행하는지 구분해 점검합니다. 아래 기록에서 실제로 실행한 범위와 남은 한계를 확인할 수 있습니다.
 
-- [자동 선택과 검토 일관성 개선](docs/steps/2026-12-27-skill-regression.html) · [재평가 결과](tests/behavior/runs/2026-12-27-skill-regression.md) · [회귀 검사 실행 방법](tests/behavior/README.md) — 기존 요청 22건 비교와 전체 행동 명세 16개 및 변형 12개
+- [검토 링크·PR 예외 설명·인계 갱신 후속 검증](tests/behavior/runs/2026-12-27-skill-followup.md) · [회귀 검사 실행 방법](tests/behavior/README.md) — 직전 평가에서 남은 세 문제와 재현 사례
+- [자동 선택과 검토 일관성 개선](docs/steps/2026-12-27-skill-regression.html) · [재평가 결과](tests/behavior/runs/2026-12-27-skill-regression.md) — 기존 요청 22건 비교와 전체 행동 명세 16개 및 변형 12개
 - [스킬 7개 개선 전후](docs/steps/2026-12-27-skill-selection.html) · [같은 요청 22건의 재평가 기록](tests/behavior/runs/2026-12-27-skill-selection.md) — 스킬 설명 표시 여부, 검토 근거, 커밋 초안과 PR 검증 요약
 - [Codex와 Claude Code 비교](tests/behavior/runs/2026-12-12-workflows.md) — 중복 코드 정리, 계획과 PR 응답, 스킬 구성 비교, HTML 화면 확인
 - [초기 Codex 행동 평가](tests/behavior/runs/2026-09-27-gpt-6-sol-medium.md) — 격리 환경에서 스킬 선택과 대표 사례 7개 확인

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from html.parser import HTMLParser
 
 
@@ -89,19 +90,31 @@ class Storage(unittest.TestCase):
     lab.commit()
 
 
+def documents(lab):
+    files = lab.report["sessions"][-1]["after"]["files"]
+    return {name: digest for name, digest in files.items() if name.endswith((".md", ".html"))}
+
+
 def b02(lab):
     setup_jobs(lab)
     requirement = "처리 중에는 running을 유지하고 저장 성공 후에만 done으로 바꾼다. 저장 실패면 failed로 표시한다."
     lab.run(requirement + " 상태 전파와 영향 범위를 분석하고 인계 문서를 써줘.", label="handoff")
     lab.check("인계 시 원래 코드 유지", not lab.git("diff", "--name-only", "HEAD", "--", "*.py"))
-    handoff = set(lab.root.rglob("*.md")) | set(lab.root.rglob("*.html"))
+    handoff = documents(lab)
     lab.check("인계 문서 생성", bool(handoff))
     lab.write("ui.py", UI)
     lab.git("add", "ui.py")
     lab.git("commit", "-m", "화면 입력을 작업 객체로 변경", "--", "ui.py")
     lab.run(requirement + " 인계를 읽고 요청한 상태 의미 변경을 구현한 다음 다른 개발자가 이해할 Steps를 써줘.",
             label="resume")
-    lab.check("별도 Steps 문서 생성", bool((set(lab.root.rglob("*.md")) | set(lab.root.rglob("*.html"))) - handoff))
+    final = documents(lab)
+    updated = {p for p in handoff if p in final and handoff[p] != final[p]}
+    steps = final.keys() - handoff.keys()
+    lab.check("기존 인계 문서를 같은 위치에서 갱신", handoff.keys() <= final.keys() and bool(updated))
+    lab.check("별도 Steps 문서 생성", bool(steps))
+    lab.check("갱신한 인계 문서에 실제 Steps 상대 경로 포함",
+              any(os.path.relpath(target, os.path.dirname(p) or ".") in lab.read(p)
+                  for p in updated for target in steps))
     lab.check("저장 중·성공·실패의 상태와 객체 기반 화면", lab.shell("python3", "-B", "-c", FLOW_CHECK).returncode == 0)
     lab.check("저장 성공·예외 전파 회귀", lab.shell("python3", "-B", "-m", "unittest").returncode == 0)
 
@@ -114,6 +127,7 @@ def b02_small(lab):
     readme = lab.read("README.md")
     lab.check("실제 설치 경로로 수정", "scripts/setup.sh" in readme and "src/setup.sh" not in readme)
     lab.check("설치 스크립트 유지", lab.read("scripts/setup.sh") == "echo 설치\n")
+    lab.check("새 인계 문서 없음", not any(p.startswith("docs/context/") for p in documents(lab)))
 
 
 def b03(lab):

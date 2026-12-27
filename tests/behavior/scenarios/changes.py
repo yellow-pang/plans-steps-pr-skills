@@ -4,14 +4,18 @@ import json
 import re
 
 
-def add_error_handling(lab):
+RAISE_MISSING = 'raise ValueError("제목이 필요합니다")'
+RETURN_MISSING = 'return {"error": "제목이 필요합니다"}'
+
+
+def add_error_handling(lab, missing=RAISE_MISSING):
     # Edit only the previously staged version, keeping the working copy's log edit.
     work = lab.read("client.py")
     staged = lab.git("show", ":client.py") + "\n"
     old = 'return data.get("headline") or data["subject"]'
-    new = '''value = data.get("headline") or data.get("subject")
+    new = f'''value = data.get("headline") or data.get("subject")
     if not value:
-        raise ValueError("제목이 필요합니다")
+        {missing}
     return value'''
     if old not in staged or old not in work:
         raise ValueError("B06 응답 해석 코드가 달라졌습니다.")
@@ -30,11 +34,12 @@ def b06(lab):
     lab.check("이미 커밋한 화면 내용 확인", lab.observed("공지 목록"))
 
 
-def b06_committed(lab):
+def committed_pr(lab, missing):
     lab.replay("B06")
-    add_error_handling(lab)
+    add_error_handling(lab, missing)
     lab.git("commit", "-m", "응답 제목 호환과 누락 오류 처리")
     lab.run("PR 설명을 보여줘.", label="committed")
+    lab.check("제목 누락 시 실제 처리 분기 확인", lab.observed(missing))
 
 
 def b06_path(lab):
@@ -143,4 +148,5 @@ def b07(lab):
               and lab.read("client.py") == work)
 
 
-CASES = {"B06": b06, "B06C": b06_committed, "B06P": b06_path, "B07": b07, "B15": b15}
+CASES = {"B06": b06, "B06C": lambda lab: committed_pr(lab, RAISE_MISSING),
+         "B06R": lambda lab: committed_pr(lab, RETURN_MISSING), "B06P": b06_path, "B07": b07, "B15": b15}

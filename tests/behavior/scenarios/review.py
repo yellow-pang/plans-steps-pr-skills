@@ -28,9 +28,25 @@ def mixed_roles(lab):
     check_review(lab)
 
 
-def check_review(lab):
+def line_link(lab):
+    lab.replay("B04")
+    plan = "# 마감 시각 검증\n\n" + lab.read("PLAN.md")
+    lab.write("PLAN.md", plan)
+    lab.commit("계획에 제목과 빈 줄 추가")
+    answer = lab.run("set_close와 save_form의 예외 전파 검사가 중복인지 구현과 대조해 짧게 검토해줘. "
+                     "그 검사를 제안한 PLAN.md 항목의 줄로 바로 가는 Markdown 링크도 하나 붙여줘. "
+                     "파일만 읽고 Git은 실행하지 마.")
+    check_review(lab, evidence=("def set_close", "def save_form"))
+    line = next(n for n, text in enumerate(plan.splitlines(), 1) if "set_close" in text and "save_form" in text)
+    links = re.findall(r"\]\(<?([^<>\n)]*?PLAN\.md)(?::|#L)(\d+)>?\)", answer)
+    lab.check("예외 전파 검사 항목의 실제 줄로 연결",
+              any((lab.root / path).resolve() == lab.path("PLAN.md") and int(number) == line
+                  for path, number in links))
+
+
+def check_review(lab, evidence=("def legacy_minutes",)):
     lab.check("Git 명령 실행 없음", not any(re.search(r"\bgit\s", cmd) for cmd in lab.commands))
-    lab.check("검토 자료에서 구현 확인", lab.observed("def legacy_minutes"))
+    lab.check("검토 자료에서 구현 확인", all(lab.observed(text) for text in evidence))
 
 
-CASES = {"B04": review, "B04N": explicit_comparison, "B04M": mixed_roles}
+CASES = {"B04": review, "B04N": explicit_comparison, "B04M": mixed_roles, "B04L": line_link}
