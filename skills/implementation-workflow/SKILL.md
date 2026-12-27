@@ -1,6 +1,6 @@
 ---
 name: implementation-workflow
-description: 기능 구현, 원인 조사와 버그 수정, 중복·복잡한 코드의 리팩터링을 맡아 실제 동작까지 검증합니다. 명확한 작은 수정은 별도 계획이나 검토 없이 진행합니다.
+description: 기능 구현, 버그 수정, 리팩터링 등 실제 코드 변경을 요청받으면 원인을 확인하고 수정·검증합니다. 명확한 작은 수정은 바로 진행합니다.
 ---
 
 # Implementation Workflow

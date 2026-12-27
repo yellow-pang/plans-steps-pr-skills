@@ -1,6 +1,6 @@
 ---
 name: steps-documentation
-description: 개발 결과를 처음 보는 사람이 이해할 Steps 문서, HTML 기술 설명이나 짧은 완료 기록을 요청할 때 사용합니다. 일반적인 분석·계획·구현 보고에는 별도 문서를 만들지 않습니다.
+description: 개발 결과를 처음 보는 동료용 Steps 문서, HTML 기술 설명이나 짧은 완료 기록을 작성·갱신할 때 사용합니다.
 ---
 
 # Steps Documentation
@@ -9,7 +9,7 @@ description: 개발 결과를 처음 보는 사람이 이해할 Steps 문서, HT
 
 - 설명이나 내용만 요청하면 채팅으로 답한다. 짧은 기록은 문제·전후 차이·확인 범위를 바로 설명한다. 문구 한 줄에 긴 양식을 붙이지 않는다.
 - 파일은 사용자 지정 형식·위치 → 기존 문서 갱신 시 해당 파일 → 저장소 관례를 따른다. 기준이 없는 새 Steps 문서는 `docs/steps/<task-slug>.html`로 작성한다. 언어는 사용자 지정이 없으면 한국어다.
-- HTML 파일은 [템플릿](assets/steps-template.html)을 활용하고 [화면 확인 방법](references/html-verification.md)에 따라 실제 브라우저에서 읽고 수정한다. Markdown이나 채팅에는 HTML 절차를 추가하지 않는다.
+- 기존 HTML은 문서의 구성과 유효한 내용을 살려 수정한다. 새 문서나 레이아웃을 다시 잡을 때 [템플릿](assets/steps-template.html)에서 필요한 부분을 가져온다. HTML은 [화면 확인 방법](references/html-verification.md)에 따라 검증한다. Markdown이나 채팅에는 HTML 절차를 추가하지 않는다.
 
 ## 설명의 깊이와 근거
 
