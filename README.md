@@ -133,7 +133,9 @@ my-project/
 
 ## 평가 기록
 
-[행동 평가 16개 사례](tests/behavior/cases.md)는 스킬이 자연어 요청에 맞게 선택되는지, 선택한 뒤 요청한 결과까지 수행하는지 구분해 점검합니다. 아래 기록에서 실제로 실행한 범위와 남은 한계를 확인할 수 있습니다.
+평가를 이어갈 때는 [2026-12-27 작업 인계](docs/handoffs/2026-12-27-skill-evaluation.md)에서 완료한 수정과 남은 검증 범위를 먼저 살펴보세요.
+
+[행동 평가 명세](tests/behavior/cases.md)는 자연어 요청에 맞는 스킬을 선택했는지와 요청한 결과를 냈는지를 구분해 점검합니다. 현재 실행기에는 기본 16개와 변형 14개가 있습니다.
 
 - [검토 링크·PR 예외 설명·인계 갱신 후속 검증](tests/behavior/runs/2026-12-27-skill-followup.md) · [회귀 검사 실행 방법](tests/behavior/README.md) — 직전 평가에서 남은 세 문제와 재현 사례
 - [자동 선택과 검토 일관성 개선](docs/steps/2026-12-27-skill-regression.html) · [재평가 결과](tests/behavior/runs/2026-12-27-skill-regression.md) — 기존 요청 22건 비교와 전체 행동 명세 16개 및 변형 12개
