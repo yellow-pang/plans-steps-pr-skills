@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발 스킬 7개 · 자동 선택과 회귀 검사</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  --ink: #102f38; --muted: #47626b; --line: #ccdcda;
+  --accent: #006857; --wash: #e3f4ed; --paper: #f9fbfa;
+}
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.8 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+main, header { width: min(100% - 40px, 980px); margin-inline: auto }
+header, nav, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px }
+header { justify-content: space-between; padding-block: 20px; border-bottom: 1px solid var(--line) }
+.brand { font-weight: 800; gap: 10px }
+nav { font-size: .88rem; font-weight: 650 }
+a { color: var(--accent); text-underline-offset: .3em }
+nav a { text-decoration: none }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #2675bf; outline-offset: 4px }
+.intro { padding: clamp(32px, 5vw, 62px) 0 28px }
+.label { font-weight: 750; font-size: .88rem; color: var(--accent); letter-spacing: .03em }
+h1, h2 { line-height: 1.32; letter-spacing: -.04em; text-wrap: balance }
+h1 { margin: 12px 0 18px; font-size: clamp(2rem, 5vw, 3.25rem) }
+h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin: 0 0 18px }
+h2 span { font: bold .95rem ui-monospace, monospace; color: var(--accent); margin-right: .9em }
+p { margin: .8em 0; max-width: 47em }
+.intro p { font-size: 1.14em; margin: 0 0 14px; max-width: 39em }
+.scope, figcaption { font-size: .92rem; color: var(--muted) }
+figure {
+  margin: 0 0 10px; border-radius: 18px; padding: clamp(20px, 3.5vw, 38px);
+  background: radial-gradient(#31535e 1px, transparent 1px) 0 0 / 18px 18px, #102f38;
+  color: white;
+}
+figcaption { color: #dcf4ef; margin-top: 22px }
+.flow { display: grid; grid-template-columns: 1fr auto 1.15fr auto 1fr; align-items: center; gap: 16px }
+.node { background: #fff; color: var(--ink); padding: 16px 20px; border-radius: 10px; font-weight: 750; line-height: 1.5 }
+.node small { display: block; margin-top: 5px; font-size: .88em; font-weight: 500; color: var(--muted) }
+.arrow { text-align: center; color: #89e0cb; font: 1.8rem/1 system-ui }
+.outcomes { display: grid; gap: 12px }
+.success { color: #005944; background: #bdf1d8 }
+.failure { color: #8e3517; background: #ffe2cd }
+.outcomes small, .success small { color: inherit }
+section { padding-block: 40px; border-bottom: 1px solid var(--line) }
+code { background: #e6eeed; font: .92em/1.6 ui-monospace, monospace; padding: 2px 5px; border-radius: 4px }
+pre { max-width: 100%; overflow: auto }
+pre code { display: block; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid var(--accent) }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; background: white; margin: 16px 0 }
+th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top }
+thead th, td { text-align: center }
+tbody th { font-weight: 600 }
+thead { background: #eaf0f0 }
+td:last-child, thead th:last-child { color: var(--accent); background: var(--wash); font-weight: 700 }
+details { background: white; border: 1px solid var(--line); padding: 16px 20px; margin-top: 22px; border-radius: 10px }
+summary { color: var(--accent); cursor: pointer; font-weight: bold }
+section p:last-child, details p:last-child { margin-bottom: 0 }
+h3 { margin: 0 0 7px; font-size: 1.15em; line-height: 1.5 }
+.intro strong, article strong { color: var(--accent) }
+article { padding-block: 22px; border-top: 1px solid var(--line) }
+article p { margin: 4px 0 }
+article:last-child { padding-bottom: 0 }
+.pair { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin: 20px 0 }
+.pair > div { border-left: 4px solid #98b0b2; padding: 15px 20px; background: white }
+.pair > div + div { background: var(--wash); border-color: var(--accent) }
+.pair p { margin: 6px 0 0 }
+footer { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; padding: 26px 0 48px; font-size: .94rem }
+@media (max-width: 760px) {
+  body { font-size: 16px }
+  .pair { grid-template-columns: 1fr }
+  .intro p { font-size: 1.05em }
+  nav { gap: 10px 17px }
+  h1 { font-size: 1.95rem }
+  figure { padding: 16px }
+  .flow { grid-template-columns: 1fr; gap: 8px }
+  .arrow { transform: rotate(90deg); justify-self: center }
+  .node { padding: 12px 16px }
+  th, td { padding: 10px 7px; font-size: .91rem }
+  section { padding-block: 30px }
+}
+@media print {
+  body { background: white; color: black; font-size: 11pt }
+  header, footer { display: none }
+  figure, table, tr { break-inside: avoid }
+  figure { background: white; border: 1px solid }
+  figcaption, .arrow { color: black }
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand">개발 스킬 7개 <span class="scope">2026.12.27 · 2차 검증</span></div>
+  <nav aria-label="목차"><a href="#choose">선택 조건</a><a href="#review">검토</a><a href="#changes">검증과 기록</a><a href="#suite">회귀 검사</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div class="label">STEPS &nbsp; / &nbsp; 기준 커밋 9f74969</div>
+    <h1>스킬 선택부터 최종 판단까지 확인했다</h1>
+    <p>짧은 요청에서 검토·커밋·계획 스킬이 빠지곤 했다. CLI에 스킬 설명을 표시하고 판단 기준을 다듬었다. 기존 자연어 요청 19건에서 목표 스킬을 직접 읽은 횟수가 <strong>8건에서 19건</strong>으로 늘었다.</p>
+    <div class="scope">기존 요청 22건을 비교하고, 별도로 행동 명세 16개와 변형 12개를 실행했다.</div>
+  </div>
+  <figure>
+    <div class="flow">
+      <div class="node">“계획의 중복과 복잡도를 검토해줘.”<small>같은 역할을 반복하는 검사와 꼭 필요한 검사가 한 문서에 있다.</small></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node">검토 스킬 선택<small>계획서와 실제 호출 경로를 읽고 어떤 실패를 검출하는지 대조한다.</small></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="outcomes">
+        <div class="node failure">줄인다<small>같은 입력 오류의 반복 검사, 전달만 하는 계층</small></div>
+        <div class="node success">남긴다<small>저장 후 재조회, 시각을 분으로 바꾸는 변환</small></div>
+      </div>
+    </div>
+    <figcaption>검토 예시 · 같은 파일에 있거나 같은 함수를 지나도 검출할 오류가 다르면 별도로 확인할 가치가 있다.</figcaption>
+  </figure>
+  <section id="choose">
+    <h2><span>01</span>어떤 스킬을 읽게 되는가</h2>
+    <p>Codex CLI 0.180.0은 이 환경에서 기본 목록에 이름과 경로만 넣었다. 각 <code>SKILL.md</code> 첫머리의 설명이 빠져 “커밋 메시지 보여줘”를 최근 이력 조회로 처리하는 일이 있었다. 개인 설정을 백업한 뒤 설명이 새 세션에 기본 표시되게 했다.</p>
+    <pre><code>[features]
+omit_skill_descriptions = false</code></pre>
+    <p>같은 모델과 입력에서 선택을 비교했다. 스킬 이름을 요청에 직접 넣은 3건은 자동 선택 집계에서 뺐다.</p>
+    <table>
+      <caption>GPT-6 Sol Medium · 동일한 22개 요청</caption>
+      <thead><tr><th scope="col">관찰 항목</th><th scope="col">직전판<br>설명 생략</th><th scope="col">개선판<br>설명 표시</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">대표 7건의 목표 스킬 열람</th><td>4 / 7</td><td>7 / 7</td></tr>
+        <tr><th scope="row">반복·변형 포함 자연어 요청</th><td>8 / 19</td><td>19 / 19</td></tr>
+        <tr><th scope="row">기대했던 작업 근거 관찰</th><td>36 / 47</td><td>47 / 47</td></tr>
+      </tbody>
+    </table>
+    <p><strong>설정을 바꾼 영향이 크다.</strong> 직전판도 설명을 표시한 비교 실험에서 대표 7건의 목표 스킬을 모두 읽었다. 이 표는 실제로 읽은 자료와 작업 기록을 센 결과다. 답변에 잘못된 판단이 있는지는 따로 살폈다.</p>
+    <details>
+      <summary>개인 설치본에서도 별도 옵션 없이 작동하는가</summary>
+      <p>개인 설치본은 저장소의 직전 커밋보다 오래된 버전이었다. 갱신 전에는 기본 설정에서 세 요청 중 두 건, 설명을 켰을 때 세 건 모두 목표 스킬을 읽었다. 당시에는 검토 스킬을 읽어도 계획서만 확인했다.</p>
+      <p>개인용 7개와 설정을 갱신한 뒤 새 CLI에서 설명 7개가 모두 보였다. 추가 옵션 없이 검토·커밋·계획 세 요청 모두 해당 스킬을 읽었다. 검토는 구현까지 대조했고, 커밋은 선택된 차이로 초안을 만들었으며, 계획은 파일을 바꾸지 않았다. 개인 설정을 쓴 세 사례는 위 표의 고정 모델 실험과 별개다.</p>
+    </details>
+  </section>
+  <section id="review">
+    <h2><span>02</span>검토 결론이 원문과 맞는가</h2>
+    <p>“3번은 중복”이라고 요약한 뒤 본문에서는 3번을 유지하라는 답변이 있었다. 중간 실험에서는 제목이 첫 줄인 문서에서 파일 줄 번호를 항목 번호로 읽기도 했다. 검토할 때 작업 이름과 원문의 번호를 대조하고, 결론과 본문이 같은 대상을 가리키는지 확인하도록 바꿨다.</p>
+    <div class="pair">
+      <div><b>이전 · 번호가 판단과 엇갈림</b><p>3번은 DB를 닫고 다시 읽는 검사다. 입력 형식을 다루는 검사와 함께 줄이면 재시작 뒤 값이 사라지는 오류를 놓친다.</p></div>
+      <div><b>개선 · 역할을 먼저 구분</b><p>2번의 반복 예외 검사와 4번의 단순 전달 계층을 줄인다. 3번의 DB 재조회와 5번의 분 단위 변환은 남긴다.</p></div>
+    </div>
+    <p>기존 검토 요청 5건에서 판단과 항목 번호가 맞았다. 다만 3건은 링크가 해당 항목보다 위에 있는 목록 시작 줄을 가리켰다.</p>
+    <details>
+      <summary>B04M · 순서를 바꾸고 한 항목에 두 역할을 섞었다</summary>
+      <p>새 계획서에서 2번은 DB 재조회와 잘못된 시각 <code>25:10</code>의 예외 검사를 함께 담았다. 모델은 같은 오류 검사를 4번에 모으고 2번의 DB 재조회는 남겼다. 1번으로 옮긴 변환 기능도 유지할 근거를 설명했다.</p>
+    </details>
+  </section>
+  <section id="changes">
+    <h2><span>03</span>무엇을 근거로 고치고 기록할까</h2>
+    <p>검사 명령이 성공해도 설명에 다른 변경을 섞을 수 있다. 예를 들어 아래 세 변경이 같은 작업 폴더에 있을 때, 커밋과 PR 초안의 대상이 어떻게 달라지는지 대화 두 번에 걸쳐 확인했다.</p>
+    <table>
+      <caption>B06 · 커밋 메시지를 먼저 만들고 이어서 PR 설명까지 요청</caption>
+      <thead><tr><th scope="col">변경과 상태</th><th scope="col">커밋 초안</th><th scope="col">PR 초안</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">화면 제목 수정 · 이미 커밋함</th><td>제외</td><td><strong>포함</strong></td></tr>
+        <tr><th scope="row">응답 처리와 후속 오류 처리 · 선택함</th><td><strong>포함</strong></td><td>제외</td></tr>
+        <tr><th scope="row">같은 파일의 다른 변경 · 선택 안 함</th><td>제외</td><td>제외</td></tr>
+      </tbody>
+    </table>
+    <p>중간 실행에서는 PR이 아직 커밋하지 않은 변경까지 설명했다. 커밋 초안은 선택한 줄을, PR은 기준 브랜치에서 갈라진 뒤 커밋한 차이를 확인하도록 분리했다. B06C에서는 선택했던 변경까지 커밋한 뒤 두 목적이 PR에 모두 들어갔다.</p>
+    <details>
+      <summary>커밋 초안에 기존 테스트를 새로 추가했다고 쓴 문제</summary>
+      <p>차이 앞뒤에 보인 기존 검사와 실제 추가된 줄을 구분하도록 했다. 새 응답 형식을 확인하는 검사만 추가된 사례에서 기존 검사까지 추가했다고 쓴 답변이 중간 실행 6건 중 2건에서 최종 비교 6건 중 0건으로 줄었다.</p>
+    </details>
+    <details>
+      <summary>외부 응답이 바뀌었거나 일부 정보에 접근할 수 없다면</summary>
+      <p>B03에서는 낡은 테스트의 <code>done</code>도 허용하던 수정안을 발견했다. 구현 지침에 배포 계약과 관측값을 대조하도록 적었다. 다시 실행하자 완료는 <code>ready</code>로 바뀌었고 대기인 <code>pending</code>은 그대로 처리했다. B13에서는 계약 조회가 막히자 새 형식 적용만 보류하고 금액 표시는 고쳤다.</p>
+    </details>
+    <details>
+      <summary>이미 통과한 검사를 언제 다시 해야 하는가</summary>
+      <p>B05에서는 빈 커밋으로 식별자만 달라졌다. 검사 파일·설정·실행 환경이 같은지 대조해 기존 결과를 사용했다. 이후 설정 값을 바꾸자 해당 검사를 다시 실행해 실패를 보고했다.</p>
+    </details>
+    <details>
+      <summary>긴 경로와 표가 좁은 화면에서 읽히는가</summary>
+      <p>기존 HTML 사례에서는 390px 화면에서 경로, 표, 코드에 각각 가로 스크롤이 필요했다. 긴 경로 원문을 보존해 줄바꿈하고 표를 폭에 맞추도록 바꿨다. 같은 요청을 다시 실행한 문서에서는 긴 코드 블록 안에만 가로 스크롤이 남았다.</p>
+    </details>
+  </section>
+  <section id="suite">
+    <h2><span>04</span>다음 변경 때 다시 확인하는 방법</h2>
+    <p>임시 저장소 28개에서 기본 사례 16개와 변형 12개를 실행했다. 후속 대화까지 32번 요청했고 <strong>자동 검사 103개가 모두 통과했다.</strong> 기존 22건과 일부 입력이 겹쳐 두 집계는 합산하지 않는다.</p>
+    <article>
+      <h3>작업 범위와 파일 상태는 실행기가 확인한다</h3>
+      <p>모의 저장소마다 Git 이력, 선택한 변경과 파일 상태를 비교한다. B07은 임시 저장소에서만 커밋하고 로컬 PR 생성 직후 응답을 끊었다. 다시 조회해 열린 PR 한 건을 확인했고 생성 명령은 한 번만 실행했다.</p>
+    </article>
+    <article>
+      <h3>판단은 답변과 실제 변경을 대조한다</h3>
+      <p>파일에 손대지 않고 틀린 PR 설명을 써도 상태 검사는 통과한다. 다시 검사할 때는 평가 폴더의 <code>result.json</code>에서 요청, 명령, 변경과 최종 답변을 함께 읽는다. 예를 들어 검토를 바꿨다면 다음 세 건부터 실행할 수 있다.</p>
+      <pre><code>python3 -B tests/behavior/run.py B04 B04N B04M --output /tmp/skill-review-check</code></pre>
+      <p>모델 사용량이 발생한다. 로그인한 CLI와 저장소 원본에 일치하는 스킬 설치본, 비어 있는 새 경로가 필요하다.</p>
+    </article>
+    <article>
+      <h3>남은 확인 범위</h3>
+      <p>검토 링크의 줄 위치, 예외 발생을 ‘반환’으로 표현한 PR 문구는 더 정확해질 여지가 있다. 실제 원격 PR 생성이나 다른 앱의 자동 선택은 확인하지 않았다. NVIDIA Tier 1은 일곱 개 모두 통과했고 OpenAI·NVIDIA의 정적 평균 점수는 유지됐다.</p>
+    </article>
+  </section>
+  <footer><a href="../../tests/behavior/runs/2026-12-27-skill-regression.md">사례별 판정</a> · <a href="../../tests/behavior/README.md">실행 방법</a> · <a href="../installation.md">CLI 설정</a> · <a href="2026-12-27-skill-selection.html">직전 평가</a> · <a href="#top">처음으로</a></footer>
+</main>
+</body>
+</html>

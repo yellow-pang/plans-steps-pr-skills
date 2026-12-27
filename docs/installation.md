@@ -107,6 +107,15 @@ codex --disable omit_skill_descriptions
 
 새 세션에서 원래 요청을 다시 해 보고 해당 스킬을 읽었는지와 결과가 맞는지를 따로 확인한다. [버전과 실행 조건별 비교](../tests/behavior/runs/2026-12-27-skill-selection.md)에 사용한 방법이다. 다른 버전이나 앱에서도 기본값이 같은지는 확인하지 않았다.
 
+모든 프로젝트의 새 CLI 세션에서 설명을 표시하려면 개인 설정 파일(`$CODEX_HOME/config.toml`, 기본 `~/.codex/config.toml`)을 백업한 뒤 다음 값을 적용한다. 기존 `[features]` 섹션이 있으면 그 안의 키만 추가하거나 수정한다. 이 설정은 이 저장소의 7개 외에 다른 스킬의 설명도 표시하므로 세션에 들어가는 정보량이 늘 수 있다.
+
+```toml
+[features]
+omit_skill_descriptions = false
+```
+
+새로 실행한 `codex features list`에서 해당 값이 `false`인지 확인한다. 되돌리려면 해당 키만 원래 값으로 복원하고, 원래 없었으면 추가한 키를 지운다. [실제 설치 확인과 회귀 검사](../tests/behavior/runs/2026-12-27-skill-regression.md)는 개인 설정을 그대로 사용한 실험과 모델·옵션을 고정한 실험을 구분한다.
+
 ## 작업 순서와 종료 기준
 
 복잡한 변경을 분석부터 PR까지 한 번에 요청했을 때의 예시다. 이미 끝낸 작업은 달라진 부분만 확인한다.

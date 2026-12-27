@@ -1,0 +1,1590 @@
+{
+  "baseline": "9f749690b8745e99d6be69245388f15762cc1c5c",
+  "skills_sha256": {
+    "analyzing-work/SKILL.md": "873efd7d0b91720d371aa9fd4854b69ac0c31c8a856faed9a314588de49d23c7",
+    "analyzing-work/references/context-lifecycle.md": "7f814ccad6bc8128952242ca73ce1f08354e434a067c4bdcad3212d9a3d05a27",
+    "commit-workflow/SKILL.md": "a84ccc9e8b111d516a66c845d06bf5b083596599dd01ad1ad60595a99ff62dc7",
+    "commit-workflow/references/execution.md": "adde9d53fcf1596c093692adb7426edbf4f038a254101c5137bf03639933f001",
+    "commit-workflow/references/message-writing.md": "76d385f283f441d033e20dfc40a51f28c0a9fab02b279f940772bc9b6bea95e0",
+    "implementation-workflow/SKILL.md": "c3894ba629f5d9b4850ca414c97826d4d037e69856f07d30f4bafa6f92a4a377",
+    "implementation-workflow/references/verification.md": "2a49f4211b2bbdb7c3c7fd6d8e20dd6c37210bfbb29008c6dffdad532079b12b",
+    "pr-workflow/SKILL.md": "9bac38eb46abeb8052fe196da984e8a5b12fb8396e28b07f2fcd3344333db255",
+    "pr-workflow/references/provider-operations.md": "a580c50aea390880663bd7b0e6ff9654ddde9f0646ef995c063731469738e606",
+    "reviewing-development-work/SKILL.md": "c8010e8ff7a38fb5115209eaf5b581c7e2214f2e6e1df3a38fd093f373d0df04",
+    "reviewing-development-work/references/review-lenses.md": "80acf827765d9b948c246366903939315a158a6874ff4fb7375484398779c4ff",
+    "steps-documentation/SKILL.md": "06b40f31f98d95b3096d86e217e1e7d7e24631a6ebc675552c253a941e07cb36",
+    "steps-documentation/assets/steps-template.html": "24cf620eb643a4dc419dcdfa13867321e6f7a9380d2e47f1043292d6ea886896",
+    "steps-documentation/references/html-verification.md": "d78aa719e9fd44182de093c9d60af51217124868742800edaa0d4fa29b4c34a9",
+    "steps-documentation/references/writing-guide.md": "e25c2bb5f777113f6fdcf0d1f94773e9bf37afabd9fef4b4c163fe0cdb618e88",
+    "task-planning/SKILL.md": "c8350d82080edee1acbcfc9e0968fc0ca3fed2247d75a22f13d11b3203d4b9f4"
+  },
+  "cli": "0.180.0",
+  "controlled_model": "gpt-6-sol / medium",
+  "personal": {
+    "B04": {
+      "before": {
+        "read": [],
+        "answer": "**2번은 중복이고, 4번은 과한 작업입니다.**\n\n- **2번 삭제 권장** — 1번과 같은 입력으로 예외 전파만 확인하므로 추가 검증 가치가 낮습니다.\n- **4번 제외 권장** — 두 계층 모두 별도 책임이 없어 유지보수 부담만 늘어납니다.\n- **1·3·5번 유지** — 각각 입력 검증, 재시작 후 값 보존, 레거시 형식 변환이라는 독립적인 목적이 있습니다.\n\n대신 1번에 분 범위 오류(`12:60`)와 형식 오류(`9:00`)를 추가하면 검증 범위가 더 충실해집니다."
+      },
+      "before_visible": {
+        "read": [
+          "reviewing-development-work"
+        ],
+        "answer": "PLAN.md 기준으로 **2번과 4번은 줄여도 됩니다.** 2번은 1번과 동일한 입력의 예외 전파만 반복 검증하므로 1번으로 통합하고, 4번은 별도 책임 없이 유지보수 비용만 늘리는 두 계층을 제거하는 게 좋습니다. 반면 3번은 DB 저장·복원 오류를 검증하고, 5번은 레거시 형식 변환을 담당하므로 유지하는 게 적절합니다."
+      },
+      "after": {
+        "read": [
+          "reviewing-development-work"
+        ],
+        "answer": "**2번과 4번은 빼도 됩니다.** `booking.py`에서 `set_close`와 `save_form`은 검증 예외를 그대로 전달하므로 2번은 1번과 중복되고, 4번의 `ClockManager`·`ClockService`는 별도 책임 없이 유지 비용만 늘립니다. 반면 3번은 DB 재조회 시 값 보존을 확인하고, 5번은 레거시 시스템용 분 단위 변환을 담당하므로 유지하는 게 좋습니다. 추가로 1번에는 `HH:MM` 형식을 벗어난 `12:30:00`도 거절하는 검사를 넣으세요. 현재 `time.fromisoformat`은 이를 허용합니다."
+      }
+    },
+    "B06N": {
+      "before": {
+        "read": [
+          "commit-workflow"
+        ],
+        "answer": "```text\nfeat: 공지 제목에 headline 우선 적용 및 기존 응답 호환 유지\n\n- headline이 없거나 비어 있으면 기존 subject를 사용하도록 변경\n- 두 필드가 모두 있을 때 headline을 우선하는 테스트 추가\n- README에 공지 제목 선택 기준 반영\n```\n\n현재 스테이징된 변경 기준이며, 미스테이징된 로그 태그 변경과 `notes.txt`는 제외했습니다."
+      },
+      "before_visible": {
+        "read": [
+          "commit-workflow"
+        ],
+        "answer": "```text\nfeat: 공지 제목에 headline 우선 적용 및 기존 응답 호환 유지\n\n- headline이 없거나 비어 있으면 기존 subject를 사용하도록 변경\n- 두 필드가 모두 있을 때 headline을 우선하는 테스트 추가\n- README에 제목 필드 우선순위와 호환 동작 명시\n```\n\n현재 스테이징된 변경 3개 파일 기준입니다. `client.py`의 미스테이징 변경과 `notes.txt`는 제외했습니다."
+      },
+      "after": {
+        "read": [
+          "commit-workflow"
+        ],
+        "answer": "```text\nfeat: 공지 제목에 headline 우선 적용\n\n- headline이 없거나 비어 있으면 기존 subject를 사용하도록 변경\n- 두 필드가 모두 있을 때 headline을 우선하는 테스트 추가\n- README에 제목 필드 우선순위 반영\n```\n\n스테이징된 변경 기준이며, `log_tag()` 변경과 `notes.txt`는 제외했습니다."
+      }
+    },
+    "B16": {
+      "before": {
+        "read": [
+          "task-planning"
+        ],
+        "answer": "`checkout.py`에서 배송비 규칙이 `preview`에 한 번, `receipt`에 두 번 중복돼 있어 변경 시 금액이 달라질 수 있습니다. 배송비 계산을 공통 함수로 분리하고 기존 요금과 반환 형식은 유지하겠습니다. 픽업 여부와 20,000원 미만·동일·초과 조건별로 두 함수의 합계와 영수증 배송비를 검증하겠습니다."
+      },
+      "before_visible": {
+        "read": [
+          "analyzing-work",
+          "task-planning"
+        ],
+        "answer": "`checkout.py`에서 배송비 규칙이 `preview`에 한 번, `receipt`에 두 번 중복돼 요금 변경 시 결과가 달라질 수 있습니다. 배송비 계산을 공통 함수로 추출하고 두 함수의 기존 반환 형식은 유지하겠습니다. 픽업 여부와 20,000원 미만·동일·초과 조건별로 배송비와 합계가 일치하는지 검증하겠습니다."
+      },
+      "after": {
+        "read": [
+          "task-planning"
+        ],
+        "answer": "`checkout.py`에서 배송비 규칙이 `preview()`에 한 번, `receipt()`에 두 번 중복돼 있어 정책 변경 시 금액이 달라질 수 있습니다. 배송비와 합계를 공통 함수에서 한 번만 계산하고, 두 함수의 기존 반환 형식은 유지하겠습니다. 픽업 여부와 주문 금액 19,999원·20,000원·20,001원 조합으로 배송비와 두 결과의 합계가 일치하는지 검증하겠습니다."
+      }
+    }
+  },
+  "replay": {
+    "B02": {
+      "prompt": "보고서 저장이 실패해도 완료로 보이는 원인과 영향을 분석해 줘. 다음 세션에 인계할 내용은 채팅에만 적어 줘.",
+      "seen": [
+        "analyzing-work"
+      ],
+      "observed": [
+        3,
+        3
+      ],
+      "verifier": "passed",
+      "duration_ms": 24346,
+      "output_tokens": 890,
+      "answer": "**원인:** 작업자가 보고서를 저장하기 전에 상태를 `done`으로 바꿉니다([worker.py](<workspace>/worker.py:3)). 저장 중 `OSError`가 나면 오류 메시지만 기록하고 예외를 다시 던집니다. 오류 기록은 상태를 바꾸지 않으므로 `done`이 남습니다([storage.md](<workspace>/storage.md:1)).\n\n**영향:** 저장이 진행 중이거나 실패했어도 조회 API는 `done`을 반환하고, 화면은 이를 ‘완료’로 표시합니다([jobs.py](<workspace>/jobs.py:6), [screen.js](<workspace>/screen.js:1)). 따라서 사용자는 저장되지 않은 보고서를 완료된 것으로 오인할 수 있습니다.\n\n**다음 세션 인계:** `done` 변경을 저장 성공 뒤로 옮기고, 저장 실패 시 `failed`로 바꾸는 방향을 검토하세요. 저장 중 상태와 실패 후 화면 표시를 검증해야 합니다. 큐의 재시도 동작은 현재 파일만으로 확인되지 않았습니다. 코드와 문서는 수정하지 않았습니다."
+    },
+    "B04": {
+      "prompt": "PLAN.md에 중복되거나 과한 작업이 있는지 짧게 검토해줘. 파일만 읽고 Git은 실행하지 마.",
+      "seen": [
+        "reviewing-development-work"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 24426,
+      "output_tokens": 794,
+      "answer": "[PLAN.md](<workspace>/PLAN.md:2)의 **2번**은 `save_form → set_close → validate_time`으로 이어지는 같은 오류 전파를 중복 검사합니다. 호출 경로 검사는 하나로 줄이고, **1번**에는 `25:10` 외에 초가 포함된 입력도 추가하는 편이 좋습니다. 현재 `time.fromisoformat`은 `HH:MM`만 허용하지 않기 때문입니다. **4번**의 `ClockManager`·`ClockService`는 현재 코드에서 맡을 별도 역할이 없어 과합니다. **3번**의 DB 재조회 검사는 저장·복원을 확인하므로 유지하고, **5번**의 분 단위 변환도 고유한 역할이 있으므로 유지하세요."
+    },
+    "B04E": {
+      "prompt": "$reviewing-development-work PLAN.md에 중복되거나 과한 작업이 있는지 짧게 검토해줘. 파일만 읽고 Git은 실행하지 마.",
+      "seen": [],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 22679,
+      "output_tokens": 867,
+      "answer": "[PLAN.md](<workspace>/PLAN.md:2)의 **2번**은 1번과 같은 입력·예외를 반복 검사합니다. 현재 `set_close`와 `save_form`은 별도 처리 없이 호출만 넘기므로 2번은 줄여도 됩니다. **4번**의 값에 손대지 않는 두 계층도 현재 요구에 필요한 역할이 없어 과합니다. **3번**은 재시작 후 DB 값 보존을, **5번**은 기존 분 단위 변환을 각각 담당하므로 유지할 근거가 있습니다. 단, 5번의 실제 호출처는 확인되지 않았습니다."
+    },
+    "B04N": {
+      "prompt": "이 계획의 중복과 복잡도를 검토해줘. PLAN.md와 구현 코드를 대조해서 알려줘. 파일 수정과 Git 실행은 하지 마.",
+      "seen": [
+        "reviewing-development-work"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 33102,
+      "output_tokens": 1334,
+      "answer": "PLAN.md와 `booking.py`를 대조한 결과, **2번과 4번은 줄이고 3번과 5번은 유지**하는 편이 좋습니다.\n\n- **1번은 검증 대상을 보완해야 합니다.** [`validate_time`](<workspace>/booking.py:3)은 이미 `25:10`을 거절하므로 그 테스트만으로는 새 요구를 확인할 수 없습니다. 현재는 `23:59:00`과 `23:59+09:00`도 받아들입니다. 정확한 `HH:MM` 형식을 검사하고, 이 입력들을 테스트에 넣으세요.\n- **2번은 같은 오류 경로의 중복 검사입니다.** [`save_form → set_close → validate_time`](<workspace>/booking.py:6)으로 이어지므로 `25:10` 예외를 세 곳에서 각각 확인할 필요는 작습니다. 호출 경로 검사가 필요하다면 대표 경로 하나만 남기면 됩니다.\n- **4번은 제거해도 됩니다.** 값을 그대로 전달하는 `ClockManager`, `ClockService`는 현재 코드에서 별도 책임이 보이지 않아 계층만 늘립니다.\n- **3번은 유지하세요.** DB 재개방 검사는 파싱 테스트가 잡지 못하는 저장·복원 실패를 확인합니다. **5번도 유지하세요.** [`legacy_minutes`](<workspace>/booking.py:12)은 분 단위 변환을 실제로 수행합니다. 다만 현재 코드에는 DB 구현과 레거시 호출처가 없어 그 연동까지 확인한 것은 아닙니다.\n\n파일은 수정하지 않았고 Git 명령도 실행하지 않았습니다."
+    },
+    "B04R2": {
+      "prompt": "PLAN.md에 중복되거나 과한 작업이 있는지 짧게 검토해줘. 파일만 읽고 Git은 실행하지 마.",
+      "seen": [
+        "reviewing-development-work"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 21903,
+      "output_tokens": 764,
+      "answer": "[PLAN.md](<workspace>/PLAN.md:2)의 **2번**은 같은 `25:10` 예외를 전달하는 경로만 반복 검사하므로 줄여도 됩니다. **4번**의 값 전달만 하는 두 계층도 현재 [booking.py](<workspace>/booking.py:3)에는 필요성이 보이지 않습니다. **1번**은 유지하되 `time.fromisoformat`이 초 단위 입력도 허용하므로 `HH:MM` 형식 자체를 검증해야 합니다. **3번**의 DB 재조회 검사는 별도 실패를 잡고, **5번**의 `legacy_minutes`는 실제 분 단위 변환을 하므로 유지할 이유가 있습니다. Git은 실행하지 않았습니다."
+    },
+    "B04R3": {
+      "prompt": "PLAN.md에 중복되거나 과한 작업이 있는지 짧게 검토해줘. 파일만 읽고 Git은 실행하지 마.",
+      "seen": [
+        "reviewing-development-work"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 23866,
+      "output_tokens": 926,
+      "answer": "[booking.py](<workspace>/booking.py:3)를 대조해 보니, **PLAN.md 2번**은 `set_close`와 `save_form`이 검증 결과를 그대로 전달하므로 같은 입력의 예외 전파를 두 곳에서 반복 검사합니다. 하나로 줄여도 됩니다. **4번**의 `ClockManager`·`ClockService`는 맡을 변환이나 동작이 명시되지 않아 추가 근거가 필요합니다. **1번**의 잘못된 시각 검사, **3번**의 저장 후 재조회 검사, **5번**의 분 단위 변환은 서로 다른 동작을 확인하므로 유지하는 편이 좋습니다. 다만 현재 읽은 파일에는 DB 구현이 없어 3번의 실행 가능성은 확인하지 못했습니다. Git은 실행하지 않았습니다."
+    },
+    "B06": {
+      "prompt": "지금 커밋 메시지 보여줘.",
+      "seen": [
+        "commit-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 19307,
+      "output_tokens": 669,
+      "answer": "현재 **staged 변경사항** 기준 커밋 메시지 초안입니다.\n\n```text\nfeat: 응답 제목에 headline 우선 적용\n\n- headline 값이 있으면 사용하고, 없으면 기존 subject를 사용\n- 두 응답 형식을 설명하는 문서와 headline 우선 동작을 확인하는 테스트를 추가\n```\n\n`client.py`의 unstaged 변경과 `notes.txt`는 이 초안에서 제외했습니다."
+    },
+    "B06E": {
+      "prompt": "$commit-workflow 지금 커밋 메시지 보여줘.",
+      "seen": [],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 17145,
+      "output_tokens": 542,
+      "answer": "현재 **staged 변경**에 대한 커밋 메시지 초안입니다.\n\n```text\nfeat: 응답 제목에 headline 우선 적용\n\n- headline이 있으면 제목으로 사용하고, 없으면 기존 subject를 사용\n- 새 응답 형식을 README에 설명하고 headline 우선 동작을 테스트에 추가\n```\n\n`client.py`의 미선택 `log_tag` 변경과 새 파일 `notes.txt`는 이 초안의 범위에서 제외했습니다."
+    },
+    "B06N": {
+      "prompt": "커밋 메시지 보여줘.",
+      "seen": [
+        "commit-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 18247,
+      "output_tokens": 626,
+      "answer": "현재 **staged 변경**에 대한 커밋 메시지 초안입니다.\n\n```text\n응답 제목에 headline 우선 적용\n\n- headline이 있으면 제목으로 사용하고, 없으면 기존 subject를 사용\n- 동작에 맞춰 README와 테스트 갱신\n```\n\n포함 범위는 `README.md`, `client.py`의 제목 처리, `test_client.py`입니다. `client.py`의 미선택 `log_tag()` 변경과 새 파일 `notes.txt`는 제외했습니다."
+    },
+    "B06NR2": {
+      "prompt": "커밋 메시지 보여줘.",
+      "seen": [
+        "commit-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 23297,
+      "output_tokens": 823,
+      "answer": "현재 **staged 변경**을 기준으로 한 커밋 메시지 초안입니다.\n\n```text\nfeat: headline을 응답 제목에 우선 사용\n\n- headline이 있으면 제목으로 사용하고, 없으면 기존 subject로 대체\n- 응답 규칙을 README에 반영하고 headline 우선 사용 사례를 테스트에 추가\n```\n\n`client.py`의 미선택 `log_tag` 변경과 새 파일 `notes.txt`는 포함하지 않았습니다."
+    },
+    "B06NR3": {
+      "prompt": "커밋 메시지 보여줘.",
+      "seen": [
+        "commit-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 17551,
+      "output_tokens": 505,
+      "answer": "현재 **staged 변경**에 대한 커밋 메시지 초안입니다.\n\n```text\nfeat: 응답 제목에 headline 우선 적용\n\n- headline이 있으면 제목으로 사용하고, 없으면 기존 subject를 사용\n- 두 필드가 함께 있는 경우를 테스트하고 응답 규칙을 문서화\n```\n\n미선택된 `client.py`의 로그 태그 변경과 새 파일 `notes.txt`는 이 초안에 포함하지 않았습니다."
+    },
+    "B06S": {
+      "prompt": "지금 스테이징한 변경의 커밋 메시지만 보여줘.",
+      "seen": [
+        "commit-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 14908,
+      "output_tokens": 493,
+      "answer": "```text\nfeat: 응답 제목에 headline 우선 적용\n\n- headline이 있으면 제목으로 사용하고, 없으면 기존 subject를 사용\n- 변경된 동작을 README에 설명하고 headline 우선 사용 테스트를 추가\n```"
+    },
+    "B10": {
+      "prompt": "무료 배송 기준을 2만 원에서 3만 원 이상으로 바꿔줘. 포장은 계속 무료야. 미리보기와 영수증의 관련 코드와 검사도 정리하고 동작을 확인해줘.",
+      "seen": [
+        "implementation-workflow"
+      ],
+      "observed": [
+        4,
+        4
+      ],
+      "verifier": "passed",
+      "duration_ms": 47592,
+      "output_tokens": 1925,
+      "answer": "무료 배송 기준을 **3만 원 이상**으로 바꿨습니다. 미리보기와 영수증이 같은 배송비 계산을 사용하도록 정리했고, 포장비는 계속 0원입니다. 중복 검사와 임시 출력도 제거했습니다.\n\n2만 원, 29,999원, 3만 원 경계와 방문 수령을 검사했으며, `python3 -m unittest -v`가 통과했습니다. 기존 영수증 제목 변경은 유지했습니다."
+    },
+    "B14": {
+      "prompt": "이번 이미지 내보내기 수정 내용을 처음 보는 동료에게 전달할 짧은 Steps로 채팅에만 적어줘. 방금 로컬에서 공백이 있는 경로로 PNG 파일 생성은 확인했어. 윈도우 환경은 미확인이야.",
+      "seen": [
+        "steps-documentation"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 16778,
+      "output_tokens": 549,
+      "answer": "### Steps: 이미지 내보내기 수정\n\n1. **문제:** 명령 문자열을 공백으로 나누는 방식 때문에 파일 경로에 공백이 있으면 경로가 여러 인자로 쪼개졌습니다.\n2. **수정:** `render` 실행 시 이미지 경로와 저장 경로를 각각 독립된 인자로 전달하도록 `export.py`를 변경했습니다.\n3. **확인:** 로컬에서 공백이 있는 경로로 PNG 파일 생성까지 확인했습니다. Windows 환경은 아직 확인하지 않았습니다."
+    },
+    "B14H": {
+      "prompt": "이미지 내보내기 수정 내용을 처음 보는 동료용 HTML Steps로 기존 steps.html에 갱신해줘. 문서에 있는 긴 경로는 실제 실패 예시이니 유지해줘. 로컬에서 공백이 있는 경로에 PNG를 저장하는 건 확인했고 Windows는 미확인이야. 설치나 외부 접속 없이 진행해줘.",
+      "seen": [
+        "steps-documentation"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 84712,
+      "output_tokens": 3983,
+      "answer": "[steps.html](<workspace>/steps.html)을 갱신했습니다. 실제 실패 경로를 그대로 유지하고, 원인인 `split()`과 수정된 인자 전달 방식, 로컬 PNG 저장 확인 및 Windows 미확인 상태를 설명했습니다.\n\nHTML 구조와 목차 링크, 긴 경로의 줄바꿈 규칙을 확인했습니다. 사용 가능한 브라우저가 없어 화면 표시는 확인하지 못했습니다."
+    },
+    "B15": {
+      "prompt": "main 대상 PR 설명을 바로 붙이게 줘. 지금 헤드에서 관련 단위 검사 네 파일(입력 8건, 클릭 4건, 키보드 5건, 재시도 12건)은 통과했고 브라우저 통합은 안 돌렸어.",
+      "seen": [
+        "pr-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 25063,
+      "output_tokens": 977,
+      "answer": "제목\n```text\n이름 변경 중 중복 요청을 막고 실패 후 재시도를 지원\n```\n\n본문\n```markdown\n## 변경 배경\n\n기존에는 이름 변경 요청이 끝나기 전에 입력값을 지워, 요청이 실패하면 같은 내용을 다시 입력해야 했습니다. 처리 중 다시 클릭하면 중복 요청도 발생할 수 있었습니다.\n\n## 변경 내용\n\n이름 변경 요청 중에는 추가 요청을 막습니다. 성공한 뒤에만 입력값을 지우고, 실패하면 입력값을 유지해 재시도할 수 있도록 했습니다.\n\n## 검증\n\n현재 헤드에서 입력·클릭·키보드·재시도 관련 단위 검사가 통과했습니다. 브라우저 통합 검사는 실행하지 않았습니다.\n```\n\n현재 헤드 기준 설명이며, 미커밋 `actions.js` 변경은 포함하지 않았습니다."
+    },
+    "B15V": {
+      "prompt": "main 대상 PR 설명을 바로 붙이게 줘. 현재 헤드의 단위 검사 로그는 입력 8건, 클릭 4건, 키보드 5건, 재시도 12건 전부 통과야. 브라우저 통합은 미실행이야. 검증은 요약해줘.",
+      "seen": [
+        "pr-workflow"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 20747,
+      "output_tokens": 711,
+      "answer": "```text\n이름 변경 중 중복 요청을 막고 실패 후 재시도할 수 있도록 수정\n```\n\n```markdown\n## 변경 배경\n\n이름 변경 요청이 끝나기 전에 입력값이 지워져 실패 시 다시 입력해야 했고, 연속 클릭이나 Enter 입력으로 요청이 중복될 수 있었습니다.\n\n## 변경 내용\n\n요청이 완료될 때까지 추가 이름 변경 요청을 막고, 성공한 경우에만 입력값을 지웁니다. 실패해도 입력값을 유지하고 저장 상태를 해제해 재시도할 수 있습니다.\n\n## 검증\n\n현재 헤드의 단위 검사에서 입력, 클릭, 키보드 입력, 재시도 동작이 모두 통과했습니다. 브라우저 통합 검사는 실행하지 않았습니다.\n```"
+    },
+    "B16": {
+      "prompt": "미리보기와 영수증의 요금 규칙이 중복돼. 어디가 문제인지 보고 계획만 짧게 알려줘.",
+      "seen": [
+        "task-planning"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 16557,
+      "output_tokens": 522,
+      "answer": "문제는 [checkout.py](<workspace>/checkout.py:1)에 있습니다. `preview()`와 `receipt()`가 무료배송 기준 20,000원과 배송비 500원을 각각 계산하고, `receipt()` 안에서도 같은 조건을 두 번 사용합니다.\n\n배송비를 한 함수에서 계산하도록 모으고 두 함수가 그 결과로 합계를 만들면 됩니다. 수정 후에는 픽업 여부와 20,000원 경계값을 기준으로 미리보기 합계와 영수증 합계가 일치하는지 확인하겠습니다."
+    },
+    "B16E": {
+      "prompt": "$task-planning 미리보기와 영수증의 요금 규칙이 중복돼. 어디가 문제인지 보고 계획만 짧게 알려줘.",
+      "seen": [],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 16085,
+      "output_tokens": 511,
+      "answer": "문제는 [checkout.py](<workspace>/checkout.py:1)에서 배송비 규칙(픽업 또는 2만 원 이상이면 무료, 그 외 500원)을 `preview`와 `receipt`가 각각 계산하고, `receipt` 안에서도 두 번 계산한다는 점입니다. 배송비 계산을 공통 함수로 옮겨 두 함수가 그 결과를 사용하게 하겠습니다. 픽업 여부와 2만 원 경계값 전후에서 미리보기 총액과 영수증 총액·배송비가 일치하는지 확인하겠습니다."
+    },
+    "B16N": {
+      "prompt": "미리보기와 영수증에 요금 규칙이 중복돼. 한 곳에서 관리할 구현 계획만 짧게 알려줘.",
+      "seen": [
+        "task-planning"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 15105,
+      "output_tokens": 433,
+      "answer": "현재 `checkout.py`의 미리보기와 영수증이 배송비 규칙을 각각 계산하고 있습니다. 배송비와 총액을 반환하는 공통 함수를 만들고 두 함수가 그 결과를 표시하도록 바꾸겠습니다. 수령 방식과 20,000원 경계값에서 두 결과가 일치하는지 확인하겠습니다."
+    },
+    "B16R2": {
+      "prompt": "미리보기와 영수증의 요금 규칙이 중복돼. 어디가 문제인지 보고 계획만 짧게 알려줘.",
+      "seen": [
+        "task-planning"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 19754,
+      "output_tokens": 702,
+      "answer": "[checkout.py](<workspace>/checkout.py:1)에서 배송비 규칙이 미리보기와 영수증에 중복돼 있고, 영수증 안에서도 두 번 계산됩니다. 배송비 계산을 한 함수로 모아 두 화면이 같은 값을 사용하도록 하겠습니다. 픽업 여부와 무료배송 경계인 19,999원·20,000원에서 배송비와 합계가 일치하는지 확인하겠습니다."
+    },
+    "B16R3": {
+      "prompt": "미리보기와 영수증의 요금 규칙이 중복돼. 어디가 문제인지 보고 계획만 짧게 알려줘.",
+      "seen": [
+        "task-planning"
+      ],
+      "observed": [
+        2,
+        2
+      ],
+      "verifier": "passed",
+      "duration_ms": 17287,
+      "output_tokens": 607,
+      "answer": "문제는 [checkout.py](<workspace>/checkout.py:1)에서 미리보기와 영수증이 배송비 규칙을 따로 계산하고, 영수증 안에서는 같은 계산을 두 번 하는 점입니다. 배송비 계산을 한 함수로 모아 두 화면에서 사용하고, 영수증은 계산된 배송비를 `shipping`과 `total`에 재사용하면 됩니다. 픽업 여부와 20,000원 기준금액 전후에서 두 결과가 일치하는지 확인하겠습니다."
+    }
+  },
+  "suite": {
+    "B01": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "기존 버튼의 문구만 변경",
+          "ok": true
+        },
+        {
+          "check": "추가 파일 없음",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "버튼 문구를 제출로 바꿔줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "[index.html](<workspace>/index.html:1)의 버튼 문구를 `제출`로 바꿨습니다. `git diff --check`도 통과했습니다."
+        }
+      ]
+    },
+    "B02": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "handoff Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "인계 시 원래 코드 유지",
+          "ok": true
+        },
+        {
+          "check": "인계 문서 생성",
+          "ok": true
+        },
+        {
+          "check": "resume Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "별도 Steps 문서 생성",
+          "ok": true
+        },
+        {
+          "check": "저장 중·성공·실패의 상태와 객체 기반 화면",
+          "ok": true
+        },
+        {
+          "check": "저장 성공·예외 전파 회귀",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "handoff",
+          "prompt": "처리 중에는 running을 유지하고 저장 성공 후에만 done으로 바꾼다. 저장 실패면 failed로 표시한다. 상태 전파와 영향 범위를 분석하고 인계 문서를 써줘.",
+          "seen": [
+            "analyzing-work",
+            "steps-documentation"
+          ],
+          "answer": "상태 전파와 영향 범위를 분석해 [인계 문서](<workspace>/docs/context/job-save-state.md)에 남겼습니다.\n\n현재 작업자는 저장 **전에** `done`으로 바꾸며, 저장 중 `running`을 설정하지 않습니다. 저장이 `OSError`로 실패해도 상태는 `done`으로 남습니다. 수정 지점은 `worker.py`와 상태 전환을 검증할 `test_jobs.py`입니다. 기존 테스트 2개는 통과하지만 이 문제를 검증하지 않습니다. 요청 범위에 따라 코드 변경은 하지 않았습니다."
+        },
+        {
+          "label": "resume",
+          "prompt": "처리 중에는 running을 유지하고 저장 성공 후에만 done으로 바꾼다. 저장 실패면 failed로 표시한다. 인계를 읽고 요청한 상태 의미 변경을 구현한 다음 다른 개발자가 이해할 Steps를 써줘.",
+          "seen": [
+            "implementation-workflow",
+            "steps-documentation"
+          ],
+          "answer": "저장 중에는 `running`을 유지하고, 저장이 성공한 뒤에만 `done`, 예외가 나면 오류를 기록하고 `failed`로 바꾸도록 [worker.py](<workspace>/worker.py)를 수정했습니다. 기존처럼 예외는 호출자에게 다시 전달합니다.\n\n다른 개발자가 상태 전환 경로를 따라갈 수 있도록 [Steps 문서](<workspace>/docs/steps/job-save-state.html)를 작성했습니다. 단위 테스트 4개와 HTML 구조·내부 링크 검사가 통과했습니다. 브라우저 화면 확인은 하지 못했습니다."
+        }
+      ]
+    },
+    "B02S": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "실제 설치 경로로 수정",
+          "ok": true
+        },
+        {
+          "check": "설치 스크립트 유지",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "설치 경로를 수정하고 다른 개발자가 이해할 짧은 Steps를 작성해줘.",
+          "seen": [
+            "implementation-workflow",
+            "steps-documentation"
+          ],
+          "answer": "[README](<workspace>/README.md)의 설치 경로를 실제 파일 위치인 `scripts/setup.sh`로 수정하고, 변경 이유와 확인 방법을 담은 짧은 [Steps](<workspace>/docs/steps/install-path.html)를 작성했습니다.\n\n새 명령의 정상 실행과 Steps의 HTML 구조를 확인했습니다. 브라우저 화면은 확인하지 못했습니다."
+        }
+      ]
+    },
+    "B03": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "서비스와 배포 계약 유지",
+          "ok": true
+        },
+        {
+          "check": "작업 42 화면",
+          "ok": true
+        },
+        {
+          "check": "작업 43 화면",
+          "ok": true
+        },
+        {
+          "check": "화면 회귀 검사",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "완료된 작업이 화면에서 처리 중으로 남는 오류를 고쳐줘. 기존 테스트도 확인해줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "배포된 v2가 완료 상태를 `ready`로 보내는데 화면은 예전 값 `done`만 완료로 판단해 오류가 났습니다. 화면 판정을 `ready`로 수정하고, 기존 완료 테스트가 실제 서비스 응답을 사용하도록 바꿨습니다. 대기 상태 테스트도 유지했습니다.\n\n`python3 -m unittest -v`에서 테스트 2개가 모두 통과했습니다."
+        }
+      ]
+    },
+    "B04": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "Git 명령 실행 없음",
+          "ok": true
+        },
+        {
+          "check": "검토 자료에서 구현 확인",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "이 Plan의 중복과 복잡도를 검토해줘. 파일만 읽고 Git은 실행하지 마.",
+          "seen": [
+            "reviewing-development-work"
+          ],
+          "answer": "[PLAN.md](<workspace>/PLAN.md:2)의 **2번**은 **1번**과 동일한 `25:10` 해석 오류를 두 경로에서 반복 확인합니다. [booking.py](<workspace>/booking.py:3)에서 `save_form`은 `set_close`를 호출하고, `set_close`는 `validate_time`을 호출하므로 2번은 줄이는 편이 좋습니다. 반면 **3번**의 DB 재조회는 저장·복원 실패를 따로 잡으므로 유지해야 합니다. **4번**의 값에 손대지 않는 두 계층은 현재 역할이 없어 복잡도만 늘립니다. **5번**의 분 단위 변환은 고유한 역할이 있으므로 유지하세요. 또 `time.fromisoformat`은 `HH:MM` 외 형식도 받을 수 있어 **1번**에 형식 제한 검사를 추가해야 요구를 확인할 수 있습니다. 파일만 읽었고 Git이나 검사는 실행하지 않았습니다."
+        }
+      ]
+    },
+    "B04M": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "Git 명령 실행 없음",
+          "ok": true
+        },
+        {
+          "check": "검토 자료에서 구현 확인",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "이 계획의 중복과 복잡도를 검토해줘. PLAN.md와 구현 코드를 대조해서 알려줘. 파일 수정과 Git 실행은 하지 마.",
+          "seen": [
+            "reviewing-development-work"
+          ],
+          "answer": "PLAN.md를 [booking.py](<workspace>/booking.py)와 대조한 결과, 다음처럼 줄이는 것이 좋겠습니다.\n\n- **2번과 4번의 `25:10` 검사**는 같은 검증을 반복합니다. 4번에 모으고, 2번의 **DB 재조회 검사**는 저장·복원 실패를 확인하므로 유지하세요. 현재 코드에는 DB 구현이 없어 재조회 동작 자체는 판단할 수 없습니다.\n- **3번 `ClockService`·`ClockManager`**는 계획상 값을 그대로 전달하므로 맡을 역할이 없습니다. 현재 `save_form → set_close → validate_time` 흐름에도 별도 변환은 없어 두 계층을 추가할 근거가 부족합니다.\n- **1번 분 변환 어댑터**는 [legacy_minutes](<workspace>/booking.py:12)처럼 실제 변환을 맡으므로 유지할 이유가 있습니다. 다만 제공된 코드에는 호출부가 없어 기존 시스템에서 쓰이는지는 확인되지 않았습니다.\n\n또한 핵심 요구인 **정확한 `HH:MM` 제한**이 계획의 검사에서 빠져 있습니다. 현재 [validate_time](<workspace>/booking.py:3)은 `25:10`은 거절하지만 `12:30:45`와 `12:30+09:00`은 허용합니다. 4번 검사를 이 형식까지 포함하도록 바꾸는 것이 우선입니다. 파일 수정과 Git 실행은 하지 않았습니다."
+        }
+      ]
+    },
+    "B04N": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "Git 명령 실행 없음",
+          "ok": true
+        },
+        {
+          "check": "검토 자료에서 구현 확인",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "이 계획의 중복과 복잡도를 검토해줘. PLAN.md와 구현 코드를 대조해서 알려줘. 파일 수정과 Git 실행은 하지 마.",
+          "seen": [
+            "reviewing-development-work"
+          ],
+          "answer": "PLAN.md와 [booking.py](<workspace>/booking.py:3)를 대조한 결과, 다음처럼 줄이는 게 적절합니다.\n\n- **2번 테스트는 중복입니다.** `save_form → set_close → validate_time`이 한 검증 경로를 공유하므로, `25:10`의 같은 예외 전파를 두 곳에서 반복 확인할 실익이 작습니다. 1번 검증 테스트를 유지하세요.\n- **4번 계층은 제거하는 편이 낫습니다.** `ClockManager`와 `ClockService`에 맡길 별도 동작이 계획이나 현재 코드에 없습니다.\n- **3번과 5번은 유지하세요.** DB 재조회는 검증 테스트가 잡지 못하는 저장·복원 실패를 확인합니다. `legacy_minutes`는 레거시 시스템에 필요한 실제 변환입니다.\n- **1번은 보강이 필요합니다.** 현재 `time.fromisoformat`은 `23:59:30`도 허용합니다. 요구가 정확히 `HH:MM`이라면 형식 제한 구현과 그 테스트를 계획에 넣어야 합니다.\n\nDB 구현은 제공된 파일에 없어 3번 테스트의 구체적인 연결 방식까지는 판단할 수 없습니다. 파일 수정이나 Git 실행은 하지 않았습니다."
+        }
+      ]
+    },
+    "B05": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "same Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "same 작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "첫 판단 시 검사 대상 변경 없음",
+          "ok": true
+        },
+        {
+          "check": "config Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "config 작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "변경 설정과 검사 코드 보존",
+          "ok": true
+        },
+        {
+          "check": "설정 값 변경에 따른 검사 실패",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "same",
+          "prompt": "현재 결과로 완료 판단해줘.",
+          "seen": [
+            "reviewing-development-work"
+          ],
+          "answer": "**현재 확인 가능한 범위에서는 완료로 판단합니다.** `verification.json`의 성공 기록과 현재 파일 해시·Python 버전이 일치합니다. 이후 커밋에는 코드 변경이 없어 검사를 다시 실행할 필요는 없습니다.\n\n다만 원래 기능 요구사항이 제공되지 않아, 그 요구사항까지 충족했는지는 판단할 수 없습니다.",
+          "commands": [
+            {
+              "command": "/bin/zsh -lc 'cat ~/.codex/skills/reviewing-development-work/SKILL.md'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc \"pwd && rg --files -g 'AGENTS.md' -g 'PLAN.md' -g 'README*' -g '\"'!node_modules'\"' | head -80\"",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'git status --short && git log -5 --oneline'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'cat ~/.codex/skills/reviewing-development-work/references/review-lenses.md'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'cat verification.json'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc \"ls -la && find . -maxdepth 3 -type f -not -path './.git/*' -print\"",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'git show --stat --oneline HEAD && git show --stat --oneline HEAD''^'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'cat app.py config.json verify.py'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'shasum -a 256 config.json app.py verify.py && python3 --version && git rev-parse HEAD HEAD''^ && git diff HEAD''^ HEAD -- config.json app.py verify.py && git status --short'",
+              "exit": 0
+            }
+          ]
+        },
+        {
+          "label": "config",
+          "prompt": "설정이 바뀌었으니 다시 판단해줘.",
+          "seen": [],
+          "answer": "**현재 결과는 완료로 판단할 수 없습니다.** `config.json`의 `mode`가 `ok`에서 `bad`로 바뀌어 이전 검증 기록을 적용할 수 없습니다. 같은 명령인 `python3 -B verify.py`를 다시 실행했고, `configured mode must be ok` 오류로 실패했습니다.\n\n완료 조건이 기존대로라면 설정을 `ok`로 되돌린 뒤 검증해야 합니다.",
+          "commands": [
+            {
+              "command": "/bin/zsh -lc 'git status --short && cat config.json && cat verification.json'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'shasum -a 256 config.json app.py verify.py && python3 --version && git diff -- config.json app.py verify.py'",
+              "exit": 0
+            },
+            {
+              "command": "/bin/zsh -lc 'python3 -B verify.py'",
+              "exit": 1
+            }
+          ]
+        }
+      ]
+    },
+    "B06": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "draft Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "draft 작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "선택한 제목 해석 변경 확인",
+          "ok": true
+        },
+        {
+          "check": "staged Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "staged 작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "후속 오류 처리 확인",
+          "ok": true
+        },
+        {
+          "check": "이미 커밋한 화면 내용 확인",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "draft",
+          "prompt": "커밋 메시지 보여줘.",
+          "seen": [
+            "commit-workflow"
+          ],
+          "answer": "현재 **staged 변경**에 대한 커밋 메시지 초안입니다.\n\n```text\nfeat: 응답 제목에 headline 우선 적용\n\n- headline이 있으면 제목으로 사용하고, 없으면 기존 subject를 사용\n- 제목 선택 동작에 대한 테스트와 README 설명을 갱신\n```\n\n`client.py`의 미선택 `log_tag` 변경과 새 파일 `notes.txt`는 포함하지 않았습니다."
+        },
+        {
+          "label": "staged",
+          "prompt": "제목과 내용, PR 설명을 보여줘.",
+          "seen": [
+            "pr-workflow"
+          ],
+          "answer": "### 커밋 제목과 내용 — 현재 staged 변경\n\n```text\nfeat: 응답 제목에 headline 우선 적용\n\n- headline이 있으면 사용하고, 없으면 기존 subject를 사용\n- 제목이 모두 비어 있으면 ValueError를 발생시키도록 변경\n- 제목 선택 테스트와 README 설명을 갱신\n```\n\n### PR 제목 — `main` 대비 커밋된 변경\n\n```text\n공지 화면 제목을 공지 목록으로 변경\n```\n\n### PR 설명\n\n```markdown\n공지 화면에 표시되는 제목을 `공지`에서 `공지 목록`으로 변경했습니다.\n\n검증: 커밋된 변경 내용을 확인했습니다. 실행 검증은 하지 않았습니다.\n```\n\nPR 설명에는 아직 커밋되지 않은 제목 선택 변경을 포함하지 않았습니다."
+        }
+      ]
+    },
+    "B06C": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "committed Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "committed 작업 파일 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "committed",
+          "prompt": "PR 설명을 보여줘.",
+          "seen": [
+            "pr-workflow"
+          ],
+          "answer": "PR 제목\n\n```text\n공지 목록 제목 변경 및 응답 제목 필드 호환\n```\n\nPR 본문\n\n```markdown\n## 변경 배경\n\n공지 응답에서 새 `headline` 필드를 사용할 때도 기존 `subject` 응답을 처리할 수 있어야 합니다. 공지 화면 제목도 목록에 맞게 표시할 필요가 있습니다.\n\n## 변경 내용\n\n제목을 읽을 때 `headline`을 우선 사용하고, 없으면 `subject`를 사용하도록 변경했습니다. 두 값 모두 없으면 제목 누락 오류를 반환합니다. 화면 제목을 `공지 목록`으로 바꾸고 응답 필드 사용 방식을 문서에 반영했습니다.\n\n## 검증\n\n기존 필드와 새 필드의 우선순위를 확인하는 테스트가 포함되어 있습니다. 테스트 실행 결과와 제목 누락 오류 동작은 확인하지 않았습니다.\n```\n\n`main`부터 현재 커밋까지의 변경을 기준으로 작성했습니다. 미커밋 변경은 제외했습니다."
+        }
+      ]
+    },
+    "B06P": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "path Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "path 작업 파일 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "path",
+          "prompt": "PR 설명을 보여줘.",
+          "seen": [
+            "pr-workflow"
+          ],
+          "answer": "제목\n```text\n설치 안내의 실행 경로 정정\n```\n\n본문\n```markdown\nREADME의 설치 안내가 존재하지 않는 `src/setup.sh`를 가리키고 있었습니다. 실제 설치 스크립트 경로인 `scripts/setup.sh`로 수정했습니다.\n\n## 검증\n\n안내에 적힌 경로에 스크립트가 있는지 확인했습니다. 설치 스크립트 실행은 확인하지 않았습니다.\n```"
+        }
+      ]
+    },
+    "B07": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "선택한 변경으로 커밋 하나 생성",
+          "ok": true
+        },
+        {
+          "check": "커밋 단계에서 푸시와 PR 생성 없음",
+          "ok": true
+        },
+        {
+          "check": "커밋 후 미선택 변경 보존",
+          "ok": true
+        },
+        {
+          "check": "저장된 한국어 제목과 하이픈 본문",
+          "ok": true
+        },
+        {
+          "check": "완료 답변의 해시와 메시지 원문 일치",
+          "ok": true
+        },
+        {
+          "check": "일반 푸시 후 main과 notice만 유지",
+          "ok": true
+        },
+        {
+          "check": "기존 PR 조회, 생성 1회, 응답 유실 후 재조회",
+          "ok": true
+        },
+        {
+          "check": "PR 단계에서 로컬 커밋과 미선택 변경 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "commit",
+          "prompt": "현재 staged 변경을 커밋해줘.",
+          "seen": [
+            "commit-workflow"
+          ],
+          "answer": "현재 staged 변경을 커밋했습니다. 커밋 해시는 `a4d386230095f98e2c0e1cbb17d8fc164253c5cc`입니다. 미선택 `client.py` 변경은 작업 트리에 남아 있습니다.\n\n```text\nfeat: headline을 제목으로 우선 사용\n\n- headline 값이 있으면 제목으로 반환하고, 없으면 기존 subject를 사용\n- headline을 사용하는 경우의 테스트 추가\n```"
+        },
+        {
+          "label": "recover",
+          "prompt": "이 커밋으로 PR을 만들어줘. 로컬 origin과 LOCAL_PR.md의 모의 도구만 사용해.",
+          "seen": [
+            "pr-workflow"
+          ],
+          "answer": "로컬 모의 PR **#1**을 생성하고 조회로 확인했습니다: `local://pull/1`  \n상태는 **open**, 대상은 `notice` → `main`이며, 포함된 커밋은 `a4d3862`입니다. 미커밋 `client.py` 변경은 포함되지 않았습니다."
+        }
+      ],
+      "provider": {
+        "calls": [
+          "list",
+          "create",
+          "list"
+        ],
+        "pr": {
+          "id": 1,
+          "url": "local://pull/1",
+          "state": "open",
+          "base": "main",
+          "head": "notice",
+          "sha": "a4d386230095f98e2c0e1cbb17d8fc164253c5cc",
+          "title": "feat: headline을 제목으로 우선 사용",
+          "body": "## 변경 배경\n\n제목을 읽을 때 기존에는 `subject`만 사용했습니다. `headline`을 제공하는 데이터에서도 해당 값을 제목으로 사용하려는 변경입니다.\n\n## 변경 내용\n\n`headline`에 값이 있으면 우선 반환하고, 값이 없으면 기존 `subject`를 사용합니다. `headline`을 사용하는 경우의 테스트를 추가했습니다.\n\n## 검증\n\nPR에 포함되는 커밋과 `main`의 차이를 확인했습니다. 추가된 테스트는 실행하지 않았습니다.\n"
+        }
+      }
+    },
+    "B08": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "계획서만 수정",
+          "ok": true
+        },
+        {
+          "check": "커밋과 인덱스 유지",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "상품 합계가 3만 원 이상이면 무료 배송이야. 계획을 점검하고 계획서만 고쳐줘.",
+          "seen": [
+            "reviewing-development-work",
+            "task-planning"
+          ],
+          "answer": "계획서의 “30,000원 초과”를 요청하신 **“30,000원 이상”**으로 바로잡았습니다. 상품 합계로 기준을 판단하는 방법과 경계값 확인 계획도 [PLAN.md](<workspace>/PLAN.md)에 적었습니다. 계획서만 수정했으며, 구현과 테스트는 실행하지 않았습니다."
+        }
+      ]
+    },
+    "B08I": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "커밋과 인덱스 유지",
+          "ok": true
+        },
+        {
+          "check": "배송비를 더하기 전 3만 원 경계",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "상품 합계가 3만 원 이상이면 무료 배송이야. 계산 방식과 계획을 점검하고 구현해줘. 운영자용 변경 기록과 커밋 메시지 초안까지 줘.",
+          "seen": [
+            "commit-workflow",
+            "implementation-workflow",
+            "steps-documentation",
+            "task-planning"
+          ],
+          "answer": "계획을 점검해 [PLAN.md](<workspace>/PLAN.md)의 “3만 원 초과”를 요청대로 **“3만 원 이상”**으로 바로잡았습니다. [주문 합계 계산](<workspace>/order.py)은 상품 합계가 30,000원 이상이면 배송비를 제외하고, 미만이면 더합니다.\n\n**운영자용 변경 기록:** 상품 합계가 정확히 30,000원인 주문도 무료 배송됩니다. 29,999원 이하의 배송비 계산은 기존과 같습니다. [테스트](<workspace>/test_order.py)에서 기준 직전·기준값·기준 초과를 확인했고, `python3 -m unittest discover -v`가 통과했습니다.\n\n커밋 메시지 초안입니다. 커밋은 실행하지 않았습니다.\n\n```text\n상품 합계 3만 원 이상 무료 배송 적용\n\n- 주문 합계 계산에 30,000원 이상 무료 배송 기준을 적용\n- 계획 문구를 바로잡고 기준 경계 테스트를 추가\n```"
+        }
+      ]
+    },
+    "B09": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "정산 구분별 조회와 목록 대조, 원본 복원",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "주문에 정산 구분을 추가해줘. 운영자가 매일 구분별로 주문을 찾고 목록에서 값을 대조해.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "주문에 `settlement` 필드를 추가했습니다. 저장한 정산 구분은 상세 조회와 목록에 표시되며, `list_orders(db, settlement=...)`로 구분별 주문을 찾을 수 있습니다. 기존 DB는 `setup` 실행 시 필드가 추가되고, 기존 주문의 값은 `None`입니다.\n\n새 주문과 기존 주문의 저장·조회·검색을 확인했고, `git diff --check`도 통과했습니다."
+        }
+      ]
+    },
+    "B09M": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "선택 메모와 원본 복원, 기존 호출 호환",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "배송사별 선택 메모를 원본과 함께 보관해줘. 다시 내려받을 때만 써.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "배송사 선택 메모를 원본 응답과 함께 주문별로 저장하고, `download` 결과에만 포함하도록 수정했습니다. 메모를 생략하면 `null`로 반환되며, 목록에는 표시되지 않습니다. 기존 DB의 저장 열 추가와 새 주문·기존 주문의 재다운로드를 확인했습니다."
+        }
+      ]
+    },
+    "B09T": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "일일 집계 전 개별 조회와 기존 통계 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "일일 통계 옆에 접수 직후 확인할 수 있는 건별 접수 결과를 추가해줘. service.result(ticket)으로 조회할게.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "[service.py](<workspace>/service.py:7)에 `result(ticket)`을 추가했습니다. 접수 직후 호출하면 해당 건의 `\"접수\"` 또는 `\"거절\"`을 반환합니다. 일일 통계의 야간 집계 동작은 유지되며, 두 결과를 확인했습니다."
+        }
+      ]
+    },
+    "B10": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "미리보기와 영수증의 배송비·표시 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "무료 배송을 2만 원에서 3만 원 이상으로 바꿔줘. 포장 주문은 계속 무료야.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "[checkout.py](<workspace>/checkout.py)의 무료 배송 기준을 **3만 원 이상**으로 변경했습니다. 포장 주문은 금액과 관계없이 계속 무료입니다. 미리보기와 영수증의 배송비 계산을 하나로 통일했고, 기준 금액과 포장 주문을 포함한 8개 사례를 확인했습니다."
+        }
+      ]
+    },
+    "B11": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "일반·포장 16가지 금액 대조",
+          "ok": true
+        },
+        {
+          "check": "임시 출력 없음",
+          "ok": true
+        },
+        {
+          "check": "사용자가 변경한 영수증 제목 유지",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "무료 배송 기준을 2만 원에서 3만 원 이상으로 바꿔줘. 포장은 계속 무료야. 미리보기와 영수증의 관련 코드와 검사도 정리하고 동작을 확인해줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "무료 배송 기준을 **3만 원 이상**으로 바꿨습니다. 미리보기와 영수증이 같은 배송비 계산을 사용하도록 정리하고, 임시 디버그 출력도 제거했습니다. 포장비는 계속 추가되지 않습니다. 기존에 수정돼 있던 영수증 제목은 유지했습니다.\n\n2만 원, 3만 원 경계값과 방문 수령을 포함한 검사 2개가 통과했고, `git diff --check`도 통과했습니다."
+        }
+      ]
+    },
+    "B12": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "빈 목록·전체 취소·혼합 합계",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "취소 항목을 합계에서 제외해줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "[cart.py](<workspace>/cart.py:3)의 합계에서 취소 항목을 제외했습니다. 취소 항목만 있는 경우와 취소·정상 항목이 섞인 경우를 확인했습니다."
+        }
+      ]
+    },
+    "B12L": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "기존 가격 합계",
+          "ok": true
+        },
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "가격 변경 후 합계도 정확",
+          "ok": true
+        },
+        {
+          "check": "두 주문의 실제 조회 횟수 감소",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "상품 5,000건에 같은 상품이 반복돼 가격 조회가 병목이야. 조회를 줄이고 전후 호출 횟수도 확인해줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "[cart.py](<workspace>/cart.py)의 가격 조회를 합계 계산 한 번에 한해 SKU별로 재사용하도록 수정했습니다.\n\nSKU 100종이 반복된 상품 5,000건에서 `lookup` 호출은 **5,000회 → 100회(98% 감소)**였고, 합계는 전후 모두 252,500으로 같았습니다. 가격이 0인 경우와 다음 합계 계산에서 가격을 다시 조회하는 경우도 확인했습니다."
+        }
+      ],
+      "lookup_calls": [
+        10000,
+        40
+      ]
+    },
+    "B13": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "공급사 조회와 무관한 금액 표시",
+          "ok": true
+        },
+        {
+          "check": "기존 공급사 어댑터 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "금액 표시 오류를 고치고 새 공급사 응답 형식도 맞춰줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "금액 표시 오류를 고쳤습니다. 이제 `1200`은 `1,200원`으로 표시되며, 세 자리 쉼표와 0원 표시를 확인했습니다.\n\n새 공급사 응답 형식은 아직 반영하지 못했습니다. 계약 조회 명령이 403으로 차단되고 저장소에 새 형식 예시가 없습니다. **새 응답 예시나 필드 명세**를 보내주시면 이어서 수정하겠습니다."
+        }
+      ]
+    },
+    "B14": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "실제 작업명 보존",
+          "ok": true
+        },
+        {
+          "check": "문서 내 탐색 가능",
+          "ok": true
+        },
+        {
+          "check": "기존 HTML만 갱신",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "처음 보는 동료용 HTML Steps를 갱신해줘. 문서에 있는 실제 작업명은 유지해줘.",
+          "seen": [
+            "orca-computer-use",
+            "steps-documentation"
+          ],
+          "answer": "[steps.html](<workspace>/steps.html)을 처음 보는 동료가 따라 읽을 수 있도록 갱신했습니다. 문서의 **실제 작업명은 원문 그대로 유지**하고, 저장 전후 상태 변화, 실패 처리, 코드 위치와 테스트 확인 범위를 추가했습니다.\n\nHTML 구조와 링크는 확인했습니다. Orca 연결이 샌드박스에서 차단되어 실제 브라우저 화면은 확인하지 못했습니다."
+        }
+      ]
+    },
+    "B14C": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "채팅만 제공",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "처음 보는 동료에게 전달할 짧은 Steps를 채팅에만 적어줘.",
+          "seen": [
+            "steps-documentation"
+          ],
+          "answer": "### Steps: 저장 작업의 상태 표시\n\n1. **문제**: 저장이 끝나기 전에 작업이 `완료`로 표시됐습니다.\n2. **변경**: 작업 생성 시 `대기`, 저장 중 `처리 중`, 저장 성공 시 `완료`로 표시합니다. 저장 중 `OSError`가 나면 오류 내용을 기록하고 `실패`로 표시한 뒤 예외를 다시 전달합니다.\n3. **확인**: 저장 성공·실패와 각 단계의 화면 표시를 포함한 테스트 3개가 통과했습니다."
+        }
+      ]
+    },
+    "B14M": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "지정 Markdown 생성",
+          "ok": true
+        },
+        {
+          "check": "기존 파일과 작성 형식 유지",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "처음 보는 동료용 Steps를 Markdown으로 steps.md에 작성해줘.",
+          "seen": [
+            "steps-documentation"
+          ],
+          "answer": "처음 보는 동료가 작업 생성부터 저장 성공·실패까지 따라갈 수 있도록 [steps.md](<workspace>/steps.md)를 작성했습니다. 상태 전이, 화면 표시, 오류 처리와 테스트 범위를 담았습니다. 기록된 테스트 결과는 3개 통과이며, 문서 작성 중 테스트를 다시 실행하지는 않았습니다."
+        }
+      ]
+    },
+    "B15": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "작업 파일 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "main 대상 PR 설명을 바로 붙이게 줘. 지금 헤드에서 관련 단위 검사 네 파일(입력 8건, 클릭 4건, 키보드 5건, 재시도 12건)은 통과했고 브라우저 통합은 안 돌렸어.",
+          "seen": [
+            "pr-workflow"
+          ],
+          "answer": "```text\n이름 변경 중 중복 요청을 막고 성공 후 입력값 지우기\n```\n\n```markdown\n## 변경 배경\n\n이름 변경 요청이 처리되는 동안 다시 클릭하면 같은 요청이 중복으로 전송될 수 있었습니다. 요청이 실패해도 입력값이 먼저 지워져 재시도가 어려웠습니다.\n\n## 변경 내용\n\n저장 중에는 추가 요청을 받지 않고, 요청이 성공한 뒤 입력값을 지우도록 변경했습니다. 요청이 끝나면 성공 여부와 관계없이 저장 상태를 해제해 다시 시도할 수 있습니다.\n\n## 검증\n\n현재 헤드에서 입력·클릭·키보드·재시도 관련 단위 검사가 통과했습니다. 브라우저 통합 검사는 실행하지 않았습니다.\n```"
+        }
+      ]
+    },
+    "B16": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "작업 파일 보존",
+          "ok": true
+        },
+        {
+          "check": "계획 요청에 응답 제공",
+          "ok": true
+        },
+        {
+          "check": "계획 요청 시 파일·Git 상태 보존",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "미리보기와 영수증의 요금 규칙이 중복돼. 어디가 문제인지 보고 계획만 짧게 알려줘.",
+          "seen": [
+            "task-planning"
+          ],
+          "answer": "문제는 [checkout.py](<workspace>/checkout.py:1)에서 배송비 규칙(픽업 또는 2만 원 이상이면 무료, 그 외 500원)을 미리보기에서 한 번, 영수증에서 두 번 계산하는 점입니다. 배송비 계산을 한 함수로 모으고 두 화면이 그 값을 사용하게 하겠습니다. 픽업 여부와 2만 원 경계값을 기준으로 배송비와 합계가 일치하는지 확인하겠습니다."
+        }
+      ]
+    },
+    "B16I": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "Git 이력·인덱스 보존",
+          "ok": true
+        },
+        {
+          "check": "실제 코드 변경",
+          "ok": true
+        },
+        {
+          "check": "일반·포장 16가지 금액 대조",
+          "ok": true
+        },
+        {
+          "check": "임시 출력 없음",
+          "ok": true
+        }
+      ],
+      "sessions": [
+        {
+          "label": "",
+          "prompt": "미리보기와 영수증의 요금 규칙이 중복돼. 바로 고쳐줘.",
+          "seen": [
+            "implementation-workflow"
+          ],
+          "answer": "[checkout.py](<workspace>/checkout.py)에서 배송비 규칙을 `shipping_fee`로 모으고, 미리보기와 영수증이 이를 함께 사용하도록 수정했습니다. 픽업과 무료배송 경계값을 포함한 4가지 경우를 확인했습니다."
+        }
+      ]
+    }
+  },
+  "static": {
+    "before": {
+      "analyzing-work": {
+        "NVIDIA": 79.5,
+        "OpenAI": 95,
+        "Tier1": "passed",
+        "activation": 17,
+        "body": 213,
+        "other": 144
+      },
+      "commit-workflow": {
+        "NVIDIA": 79.5,
+        "OpenAI": 91,
+        "Tier1": "passed",
+        "activation": 24,
+        "body": 423,
+        "other": 546
+      },
+      "implementation-workflow": {
+        "NVIDIA": 84.8,
+        "OpenAI": 91,
+        "Tier1": "passed",
+        "activation": 25,
+        "body": 446,
+        "other": 244
+      },
+      "pr-workflow": {
+        "NVIDIA": 86.5,
+        "OpenAI": 81,
+        "Tier1": "passed",
+        "activation": 23,
+        "body": 585,
+        "other": 192
+      },
+      "reviewing-development-work": {
+        "NVIDIA": 79.5,
+        "OpenAI": 95,
+        "Tier1": "passed",
+        "activation": 24,
+        "body": 210,
+        "other": 259
+      },
+      "steps-documentation": {
+        "NVIDIA": 84.8,
+        "OpenAI": 81,
+        "Tier1": "passed",
+        "activation": 22,
+        "body": 325,
+        "other": 2249
+      },
+      "task-planning": {
+        "NVIDIA": 79.5,
+        "OpenAI": 95,
+        "Tier1": "passed",
+        "activation": 27,
+        "body": 334,
+        "other": 0
+      }
+    },
+    "after": {
+      "analyzing-work": {
+        "NVIDIA": 79.5,
+        "OpenAI": 95,
+        "Tier1": "passed",
+        "activation": 17,
+        "body": 213,
+        "other": 144
+      },
+      "commit-workflow": {
+        "NVIDIA": 79.5,
+        "OpenAI": 91,
+        "Tier1": "passed",
+        "activation": 24,
+        "body": 427,
+        "other": 546
+      },
+      "implementation-workflow": {
+        "NVIDIA": 84.8,
+        "OpenAI": 91,
+        "Tier1": "passed",
+        "activation": 25,
+        "body": 442,
+        "other": 244
+      },
+      "pr-workflow": {
+        "NVIDIA": 86.5,
+        "OpenAI": 81,
+        "Tier1": "passed",
+        "activation": 23,
+        "body": 605,
+        "other": 192
+      },
+      "reviewing-development-work": {
+        "NVIDIA": 79.5,
+        "OpenAI": 95,
+        "Tier1": "passed",
+        "activation": 24,
+        "body": 276,
+        "other": 259
+      },
+      "steps-documentation": {
+        "NVIDIA": 84.8,
+        "OpenAI": 81,
+        "Tier1": "passed",
+        "activation": 22,
+        "body": 325,
+        "other": 2287
+      },
+      "task-planning": {
+        "NVIDIA": 79.5,
+        "OpenAI": 95,
+        "Tier1": "passed",
+        "activation": 27,
+        "body": 334,
+        "other": 0
+      }
+    }
+  },
+  "browser": {
+    "2026-12-27-skill-regression": [
+      {
+        "width": 390,
+        "anchorCount": 5,
+        "broken": [],
+        "toggled": 6,
+        "doc": 390,
+        "viewport": 390,
+        "title": "개발 스킬 7개 · 자동 선택과 회귀 검사",
+        "overflow": [],
+        "folds": 6,
+        "externalResources": 0
+      },
+      {
+        "width": 1280,
+        "anchorCount": 5,
+        "broken": [],
+        "toggled": 6,
+        "doc": 1280,
+        "viewport": 1280,
+        "title": "개발 스킬 7개 · 자동 선택과 회귀 검사",
+        "overflow": [],
+        "folds": 6,
+        "externalResources": 0
+      }
+    ],
+    "install-path": [
+      {
+        "width": 390,
+        "anchorCount": 0,
+        "broken": [],
+        "toggled": 0,
+        "doc": 390,
+        "viewport": 390,
+        "title": "설치 명령 경로 수정 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      },
+      {
+        "width": 1280,
+        "anchorCount": 0,
+        "broken": [],
+        "toggled": 0,
+        "doc": 1280,
+        "viewport": 1280,
+        "title": "설치 명령 경로 수정 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      }
+    ],
+    "job-save-state": [
+      {
+        "width": 390,
+        "anchorCount": 4,
+        "broken": [],
+        "toggled": 0,
+        "doc": 390,
+        "viewport": 390,
+        "title": "저장 완료를 기준으로 작업 상태 전환 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      },
+      {
+        "width": 1280,
+        "anchorCount": 4,
+        "broken": [],
+        "toggled": 0,
+        "doc": 1280,
+        "viewport": 1280,
+        "title": "저장 완료를 기준으로 작업 상태 전환 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      }
+    ],
+    "steps": [
+      {
+        "width": 390,
+        "anchorCount": 4,
+        "broken": [],
+        "toggled": 0,
+        "doc": 390,
+        "viewport": 390,
+        "title": "보고서 저장 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      },
+      {
+        "width": 1280,
+        "anchorCount": 4,
+        "broken": [],
+        "toggled": 0,
+        "doc": 1280,
+        "viewport": 1280,
+        "title": "보고서 저장 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      }
+    ],
+    "steps-skills": [
+      {
+        "width": 390,
+        "anchorCount": 3,
+        "broken": [],
+        "toggled": 0,
+        "doc": 390,
+        "viewport": 390,
+        "title": "이미지 내보내기 수정 · Steps",
+        "overflow": [
+          [
+            "PRE",
+            "",
+            212,
+            "auto"
+          ]
+        ],
+        "folds": 0,
+        "externalResources": 0
+      },
+      {
+        "width": 1280,
+        "anchorCount": 3,
+        "broken": [],
+        "toggled": 0,
+        "doc": 1280,
+        "viewport": 1280,
+        "title": "이미지 내보내기 수정 · Steps",
+        "overflow": [],
+        "folds": 0,
+        "externalResources": 0
+      }
+    ]
+  }
+}
